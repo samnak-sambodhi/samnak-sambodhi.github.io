@@ -1,0 +1,429 @@
+window.TEMPLE_DATA = {
+  i18n: {
+    en: {
+      nav_home: "Home",
+      prev_label: "Previous",
+      next_label: "Next",
+      nav_about: "About",
+      nav_gallery: "Gallery",
+      nav_notices: "Notices & Archive",
+      nav_visit: "Visit & Etiquette",
+      nav_guide: "Incense Guide",
+      hero_eyebrow: "Theravāda Buddhist Sanctuary · Est. 1989",
+      hero_title: "Samnak Sambodhi Buddhist Temple",
+      hero_subtitle:
+        "Whether you are familiar with Buddhism or visiting for the first time, Samnak Sambodhi Buddhist Temple welcomes you with respect and kindness. You do not need prior knowledge of Buddhist practices to join our activities.",
+      hours_label: "Hours",
+      hours_value: "Open daily, 7:00 am – 7:00 pm",
+      address_label: "Location",
+      cta_notices: "Past Notices & Events",
+      cta_guide: "13-Incense Offering Guide",
+      hero_caption: "Samnak Sambodhi Buddhist Temple, Taman Desa Jaya, Kepong",
+      about_eyebrow: "ABOUT US · 關於我們",
+      about_title: "A Peaceful Refuge Since 1989",
+      about_p1:
+        "Samnak Sambodhi Buddhist Temple is a Theravāda Buddhist sanctuary established in 1989 in Taman Desa Jaya, Kuala Lumpur. Since its founding, the temple has served as a peaceful refuge for individuals and families seeking spiritual guidance, community connection, and the timeless teachings of the Buddha.",
+      about_p2:
+        "Under the guidance of Dr. Ashin Khemacara, the temple continues to uphold the Dhamma through traditional practices, compassionate service, and a welcoming environment for devotees of all backgrounds — including local Malaysians, Chinese, Burmese, and practitioners of all ages.",
+      about_p3:
+        "The temple grounds house several revered features, including large Buddha statues, a compassionate Guanyin statue, a spiritually significant Four-Faced Buddha statue, and the cherished wish-granting rock.",
+      hl_1_title: "Regular Practices",
+      hl_1_desc: "Chanting sessions, guided meditation, Uposatha Days, and Vesak & Kathina observances.",
+      hl_2_title: "Open to Everyone",
+      hl_2_desc: "No prior Buddhist knowledge is required. Our community is happy to guide you on chanting, meditation, and etiquette.",
+      hl_3_title: "Sacred Landmarks",
+      hl_3_desc: "Main Buddha Hall, Guanyin Statue, Four-Faced Buddha Statue, and the Wish-Granting Rock.",
+      gallery_eyebrow: "TEMPLE GALLERY · 寺院風貌",
+      gallery_title: "Life & Grounds at Samnak Sambodhi",
+      gallery_desc: "Click any photograph to view it in full size.",
+      notices_eyebrow: "TEMPLE NEWS · 寺務公告與活動回顧",
+      notices_title: "Announcements & Event Archive",
+      current_badge: "Current Notice",
+      current_title: "Community Updates & Upcoming Observances",
+      current_desc:
+        "For the latest announcements, Dhamma talks, and upcoming festival schedules (such as Vesak Day and Uposatha Days), please follow our official Facebook page.",
+      current_cta: "Follow official updates ↗",
+      archive_title: "Past notices & event archive",
+      archive_hint: "Click any event below to open its introduction page.",
+      archive_footnote: "These are past notices from the earlier website, not active registrations or future dates.",
+      view_details: "View introduction →",
+      visit_eyebrow: "PLAN YOUR VISIT · 參訪須知",
+      visit_title: "Temple Etiquette & Visitor Information",
+      etiquette_title: "Simple Ways to Show Respect",
+      visit_info_title: "Address & Contact",
+      guide_eyebrow: "TEMPLE GUIDE · 禮佛上香步驟",
+      guide_title: "Step-by-Step Guide: Offering 13 Incense Sticks",
+      guide_desc: "Available in English, 中文, Bahasa Melayu, and မြန်မာဘာသာ.",
+      back_to_archive: "Back to Past Notices & Event Archive",
+      footer_thanks:
+        "With gratitude to Samnak Sambodhi Temple, Sean (Chinese), Peggy (Photos & Info), Ummar (Bahasa Melayu), Min Nanda Thaw (Burmese), and Justin."
+    },
+    zh: {
+      nav_home: "首页",
+      prev_label: "上一页",
+      next_label: "下一页",
+      nav_about: "关于我们",
+      nav_gallery: "寺院风貌",
+      nav_notices: "公告与活动回顾",
+      nav_visit: "参访礼仪",
+      nav_guide: "上香指南",
+      hero_eyebrow: "南传上座部佛教道场 · 创于 1989 年",
+      hero_title: "三宝寺 · Samnak Sambodhi",
+      hero_subtitle:
+        "无论您对佛教熟悉还是初次到访，Samnak Sambodhi 佛寺都以尊重和友善之心欢迎您的到来。您无需具备任何佛教修行知识即可参与我们的活动。",
+      hours_label: "开放时间",
+      hours_value: "每日开放，早上 7:00 至晚上 7:00",
+      address_label: "寺院地址",
+      cta_notices: "查看活动回顾",
+      cta_guide: "13支香礼佛指南",
+      hero_caption: "吉隆坡甲洞帝沙再也 · 三宝寺正门外观",
+      about_eyebrow: "ABOUT US · 关于我们",
+      about_title: "自 1989 年起的清净修行之地",
+      about_p1:
+        "Samnak Sambodhi 佛寺（三宝寺）是一座创于 1989 年的上座部佛教寺院，位于吉隆坡 Taman Desa Jaya。三十余年来，寺院一直为寻求心灵指引、社群连结与佛陀教诲的个人与家庭提供清净安宁的庇护所。",
+      about_p2:
+        "在 Dr. Ashin Khemacara 的指导下，寺院秉持传统修行与慈悲服务精神，欢迎马来西亚本地信众、华人、缅甸信众以及不同年龄层的修行者共同修习正念、布施与智慧。",
+      about_p3:
+        "寺院内供奉有庄严的大佛像、慈悲的观音菩萨像、四面佛像，以及深受访客喜爱的许愿石（Wish-granting rock）。",
+      hl_1_title: "常年修持",
+      hl_1_desc: "定期诵经、禅修引导、布萨日（Uposatha），以及卫塞节与迦絺那衣（Kathina）庆典。",
+      hl_2_title: "欢迎所有人",
+      hl_2_desc: "无需事先了解佛教仪式，社群成员随时乐意为您讲解诵经、禅修与礼仪。",
+      hl_3_title: "寺院圣迹",
+      hl_3_desc: "大雄宝殿佛像、观音像、四面佛像与许愿石。",
+      gallery_eyebrow: "TEMPLE GALLERY · 寺院风貌",
+      gallery_title: "三宝寺影像与社区活动",
+      gallery_desc: "点击任意照片可查看大图。",
+      notices_eyebrow: "TEMPLE NEWS · 寺务公告与活动回顾",
+      notices_title: "公告与活动存档",
+      current_badge: "最新公告",
+      current_title: "寺务动态与近期法会安排",
+      current_desc: "如需了解最新寺务通告、佛法开示及卫塞节、布萨日等活动日程，请关注我们的官方 Facebook 专页。",
+      current_cta: "前往官方 Facebook ↗",
+      archive_title: "Past notices & event archive（往期公告与活动回顾）",
+      archive_hint: "点击下方任意活动卡片，即可切换至该活动的简短介绍页面。",
+      archive_footnote: "以上为早期网站保留的历史活动记录，非当前报名或未来日程。",
+      view_details: "点击查看介绍 →",
+      visit_eyebrow: "PLAN YOUR VISIT · 参访须知",
+      visit_title: "入寺礼仪与联络信息",
+      etiquette_title: "入寺礼仪建议",
+      visit_info_title: "地址与联络方式",
+      guide_eyebrow: "TEMPLE GUIDE · 礼佛上香步骤",
+      guide_title: "13 支香礼佛上香分步指南",
+      guide_desc: "提供英文、中文、马来文与缅甸文四种语言说明。",
+      back_to_archive: "返回公告与活动回顾",
+      footer_thanks: "感恩 Samnak Sambodhi 寺、Sean（中文）、Peggy（照片与资料）、Ummar（马来文）、Min Nanda Thaw（缅甸文）及 Justin 的协助。"
+    },
+    ms: {
+      nav_home: "Utama",
+      prev_label: "Sebelumnya",
+      next_label: "Seterusnya",
+      nav_about: "Tentang Kami",
+      nav_gallery: "Galeri",
+      nav_notices: "Notis & Arkib",
+      nav_visit: "Lawatan & Adab",
+      nav_guide: "Panduan Colok",
+      hero_eyebrow: "Kuil Buddha Theravāda · Ditubuhkan 1989",
+      hero_title: "Kuil Buddha Samnak Sambodhi",
+      hero_subtitle:
+        "Kami amat mengalu-alukan sesiapa sahaja yang ingin tahu tentang agama Buddha, melawat kuil untuk kali pertama atau sekadar mencari tempat yang damai untuk merenung.",
+      hours_label: "Waktu Buka",
+      hours_value: "Dibuka setiap hari, 7:00 pagi – 7:00 malam",
+      address_label: "Lokasi",
+      cta_notices: "Notis & Arkib Acara",
+      cta_guide: "Panduan 13 Batang Colok",
+      hero_caption: "Kuil Buddha Samnak Sambodhi, Taman Desa Jaya, Kepong",
+      about_eyebrow: "TENTANG KAMI",
+      about_title: "Tempat Kedamaian Sejak 1989",
+      about_p1:
+        "Kuil Buddha Samnak Sambodhi ialah tempat ibadat Buddha Theravāda yang ditubuhkan pada tahun 1989 di Taman Desa Jaya, Kuala Lumpur.",
+      about_p2:
+        "Di bawah bimbingan Dr. Ashin Khemacara, kuil ini mengalu-alukan penganut tempatan Malaysia, masyarakat Cina, Myanmar, dan pengunjung dari semua latar belakang.",
+      about_p3:
+        "Kawasan kuil menempatkan patung Buddha besar, patung Guanyin, patung Buddha Berwajah Empat, serta batu hajat yang dihormati pengunjung.",
+      hl_1_title: "Amalan Berkala",
+      hl_1_desc: "Sesi nyanyian suci, meditasi berpandu, Hari Uposatha, Hari Wesak dan Kathina.",
+      hl_2_title: "Terbuka Untuk Semua",
+      hl_2_desc: "Tidak perlu pengetahuan awal tentang agama Buddha; komuniti kami sedia membantu.",
+      hl_3_title: "Mercu Tanda Suci",
+      hl_3_desc: "Dewan Utama, Patung Guanyin, Patung Buddha Berwajah Empat & Batu Hajat.",
+      gallery_eyebrow: "GALERI KUIL",
+      gallery_title: "Suasana & Aktiviti Kuil",
+      gallery_desc: "Klik mana-mana gambar untuk paparan penuh.",
+      notices_eyebrow: "BERITA KUIL",
+      notices_title: "Pengumuman & Arkib Acara",
+      current_badge: "Notis Semasa",
+      current_title: "Kemas Kini Komuniti & Acara Akan Datang",
+      current_desc: "Ikuti halaman Facebook rasmi kami untuk pengumuman terkini serta jadual Hari Wesak dan Uposatha.",
+      current_cta: "Ikuti kemas kini rasmi ↗",
+      archive_title: "Past notices & event archive",
+      archive_hint: "Klik mana-mana acara di bawah untuk melihat halaman pengenalan ringkas.",
+      archive_footnote: "Ini ialah arkib notis terdahulu, bukan pendaftaran aktif atau tarikh akan datang.",
+      view_details: "Lihat pengenalan →",
+      visit_eyebrow: "RANCANG LAWATAN ANDA",
+      visit_title: "Adab Kuil & Maklumat Pelawat",
+      etiquette_title: "Cara Menghormati Kawasan Kuil",
+      visit_info_title: "Alamat & Hubungi",
+      guide_eyebrow: "PANDUAN KUIL",
+      guide_title: "Panduan Langkah Demi Langkah (13 Batang Colok)",
+      guide_desc: "Tersedia dalam Bahasa Inggeris, Cina, Melayu dan Myanmar.",
+      back_to_archive: "Kembali ke Arkib Acara",
+      footer_thanks: "Dengan penghargaan kepada Kuil Samnak Sambodhi, Sean, Peggy, Ummar, Min Nanda Thaw dan Justin."
+    },
+    my: {
+      nav_home: "ပင်မ",
+      prev_label: "ယခင်စာမျက်နှာ",
+      next_label: "နောက်စာမျက်နှာ",
+      nav_about: "ကျောင်းအကြောင်း",
+      nav_gallery: "ဓာတ်ပုံများ",
+      nav_notices: "သတင်းနှင့် မှတ်တမ်း",
+      nav_visit: "လာရောက်လည်ပတ်ရန်",
+      nav_guide: "နံ့သာပူဇော်နည်း",
+      hero_eyebrow: "ထေရဝါဒ ဗုဒ္ဓဘာသာ ကျောင်းတော် · ၁၉၈၉",
+      hero_title: "Samnak Sambodhi ဗုဒ္ဓဘာသာ ကျောင်းတော်",
+      hero_subtitle:
+        "ဗုဒ္ဓဘာသာအကြောင်း သိချင်သူ၊ ကျောင်းသို့ ပထမဦးဆုံးအကြိမ် လာရောက်ခြင်း သို့မဟုတ် ငြိမ်းချမ်းသောနေရာကို ရှာဖွေလိုသူတိုင်းကို နွေးထွေးစွာ ကြိုဆိုပါသည်။",
+      hours_label: "ဖွင့်ချိန်",
+      hours_value: "နေ့စဉ် နံနက် ၇:၀၀ မှ ညနေ ၇:၀၀ ထိ",
+      address_label: "တည်နေရာ",
+      cta_notices: "ပြီးခဲ့သော ပွဲတော်မှတ်တမ်းများ",
+      cta_guide: "နံ့သာချောင်း ၁၃ ချောင်း ပူဇော်နည်း",
+      hero_caption: "Samnak Sambodhi Buddhist Temple, Taman Desa Jaya, Kepong",
+      about_eyebrow: "ABOUT US",
+      about_title: "၁၉၈၉ ခုနှစ်မှစ၍ ငြိမ်းချမ်းရာ နေရာတစ်ခု",
+      about_p1:
+        "Samnak Sambodhi ဗုဒ္ဓဘာသာ ကျောင်းတော်သည် ၁၉၈၉ ခုနှစ်တွင် ကွာလာလမ်ပူမြို့ Taman Desa Jaya ၌ တည်ထောင်ခဲ့သော ထေရဝါဒ ကျောင်းတော်ဖြစ်ပါသည်။",
+      about_p2:
+        "Dr. Ashin Khemacara ၏ လမ်းညွှန်မှုအောက်တွင် မလေးရှား၊ တရုတ်၊ မြန်မာ ဗုဒ္ဓဘာသာဝင်များနှင့် ဧည့်သည်တော်အားလုံးကို နွေးထွေးစွာ ကြိုဆိုလျက်ရှိပါသည်။",
+      about_p3:
+        "ကျောင်းဝင်းအတွင်း ကြီးမားသော ဗုဒ္ဓရုပ်ပွားတော်များ၊ ဂွမ်ယင်ရုပ်တုနှင့် လေးမျက်နှာဘုရား ရုပ်ပွားတော်များ တည်ရှိပါသည်။",
+      hl_1_title: "ပုံမှန် ကုသိုလ်ပွဲများ",
+      hl_1_desc: "ဘုရားဝတ်ပြုခြင်း၊ တရားထိုင်ခြင်း၊ ဥပုသ်နေ့၊ ကဆုန်လပြည့်နှင့် ကထိန်ပွဲတော်များ။",
+      hl_2_title: "မည်သူမဆို ပါဝင်နိုင်သည်",
+      hl_2_desc: "ဗုဒ္ဓဘာသာဝင်ဖြစ်ရန် သို့မဟုတ် ကြိုတင်သိရှိထားရန် မလိုအပ်ပါ။",
+      hl_3_title: "အထွတ်အမြတ် နေရာများ",
+      hl_3_desc: "ပင်မခန်းမ၊ ဂွမ်ယင်ရုပ်တု၊ လေးမျက်နှာဘုရားနှင့် ဆုတောင်းကျောက်တုံး။",
+      gallery_eyebrow: "TEMPLE GALLERY",
+      gallery_title: "ကျောင်းတော် ဓာတ်ပုံများ",
+      gallery_desc: "ပုံကြီးချဲ့ကြည့်ရန် ဓာတ်ပုံကို နှိပ်ပါ။",
+      notices_eyebrow: "TEMPLE NEWS",
+      notices_title: "ကြေညာချက်များနှင့် ပွဲတော်မှတ်တမ်း",
+      current_badge: "လက်ရှိသတင်း",
+      current_title: "လာမည့် ပွဲတော်များနှင့် သတင်းများ",
+      current_desc: "နောက်ဆုံးရသတင်းများနှင့် ပွဲတော်ရက်စွဲများကို တရားဝင် Facebook စာမျက်နှာတွင် ကြည့်ရှုနိုင်ပါသည်။",
+      current_cta: "Facebook တွင် ကြည့်ရန် ↗",
+      archive_title: "Past notices & event archive",
+      archive_hint: "အသေးစိတ်အကျဉ်းချုပ်ကို ကြည့်ရှုရန် အောက်ပါပွဲတော်တစ်ခုချင်းစီကို နှိပ်ပါ။",
+      archive_footnote: "ဤအရာများမှာ ယခင်ဝဘ်ဆိုဒ်မှ ပွဲတော်မှတ်တမ်းဟောင်းများ ဖြစ်ပါသည်။",
+      view_details: "အကျဉ်းချုပ် ကြည့်ရန် →",
+      visit_eyebrow: "PLAN YOUR VISIT",
+      visit_title: "ကျောင်းတော် စည်းကမ်းနှင့် ဆက်သွယ်ရန်",
+      etiquette_title: "ကျောင်းဝင်းအတွင်း ရိုသေလေးစားမှု ပြသနည်း",
+      visit_info_title: "လိပ်စာနှင့် ဆက်သွယ်ရန်",
+      guide_eyebrow: "TEMPLE GUIDE",
+      guide_title: "နံ့သာချောင်း ၁၃ ချောင်း ပူဇော်နည်း အဆင့်ဆင့်",
+      guide_desc: "အင်္ဂလိပ်၊ တရုတ်၊ မလေး၊ မြန်မာ ဘာသာစကား ၄ မျိုးဖြင့် ဖတ်ရှုနိုင်ပါသည်။",
+      back_to_archive: "ပွဲတော်မှတ်တမ်းသို့ ပြန်သွားရန်",
+      footer_thanks: "Samnak Sambodhi Temple, Sean, Peggy, Ummar, Min Nanda Thaw နှင့် Justin တို့အား ကျေးဇူးတင်ပါသည်။"
+    }
+  },
+
+  etiquette: {
+    en: [
+      "Dress modestly (shoulders and knees covered if possible).",
+      "Remove shoes before entering the main hall.",
+      "Keep noise low and phones silent.",
+      "Sit wherever you feel comfortable.",
+      "Avoid pointing feet directly at Buddha statues.",
+      "Ask if you’re unsure — our community is happy to help."
+    ],
+    zh: [
+      "请穿着端庄得体（尽量遮盖肩膀与膝盖）。",
+      "进入大殿前请脱鞋。",
+      "请保持安静，并将手机调为静音。",
+      "可在殿内舒适的地方就坐。",
+      "请避免将脚尖直接朝向佛像。",
+      "如有任何不清楚之处，欢迎随时向义工或信众询问。"
+    ],
+    ms: [
+      "Berpakaian sopan (tutup bahu dan lutut jika boleh).",
+      "Tanggalkan kasut sebelum memasuki dewan utama.",
+      "Pastikan suara perlahan dan telefon dalam mod senyap.",
+      "Duduk di mana-mana tempat yang selesa.",
+      "Elakkan menghalakan kaki terus ke arah patung Buddha.",
+      "Bertanya jika kurang pasti — kami sedia membantu."
+    ],
+    my: [
+      "သင့်တင့်လျောက်ပတ်စွာ ဝတ်စားဆင်ယင်ပါ။",
+      "ပင်မခန်းမသို့ မဝင်မီ ဖိနပ်ချွတ်ပါ။",
+      "အသံတိုးတိုးပြော၍ ဖုန်းကို အသံပိတ်ထားပါ။",
+      "သက်သောင့်သက်သာရှိသော နေရာတွင် ထိုင်နိုင်ပါသည်။",
+      "ဗုဒ္ဓရုပ်ပွားတော်ဘက်သို့ ခြေထောက်ဆန့်တန်းခြင်းမှ ရှောင်ကြဉ်ပါ။",
+      "မသေချာသည်များရှိပါက မေးမြန်းနိုင်ပါသည်။"
+    ]
+  },
+
+  gallery: [
+    { src: "./assets/images/temple-exterior.png", caption: "Temple Main Gate & Facade · 寺院正门外观" },
+    { src: "./assets/images/monks-main-altar.png", caption: "Main Buddha Hall & Sangha · 大雄宝殿与僧团" },
+    { src: "./assets/images/shrine-pavilion.png", caption: "Outdoor Shrine Pavilion · 户外佛亭" },
+    { src: "./assets/images/offerings-ceremony.png", caption: "Devotees Presenting Offerings · 信众供养仪式" },
+    { src: "./assets/images/main-hall-gathering.png", caption: "Community Gathering in Main Hall · 大殿共修" },
+    { src: "./assets/images/golden-buddha.png", caption: "Golden Seated Buddha Statue · 金身坐佛" },
+    { src: "./assets/images/monks-flower-offerings.png", caption: "Monastics with Flower Offerings · 僧众鲜花供佛" },
+    { src: "./assets/images/lion-dance.png", caption: "Festive Lion Dance Celebration · 庆典舞狮" },
+    { src: "./assets/images/temple-emblem.png", caption: "Samnak Sambodhi Temple Emblem · 三宝寺徽章" }
+  ],
+
+  events: [
+    {
+      slug: "childrens-colouring-contest",
+      badgeType: "past",
+      badgeEn: "Past event",
+      badgeZh: "往期活动",
+      titleEn: "Children’s Colouring Contest",
+      titleZh: "三宝寺儿童填色比赛",
+      dateEn: "4 January 2026",
+      dateZh: "2026 年 1 月 4 日",
+      location: "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, 52100 Kuala Lumpur",
+      image: "./assets/images/main-hall-gathering.png",
+      summaryEn: "Temple grounds. Check-in 9:00 am; began 10:00 am. Age groups 5–6, 7–9 and 10–12.",
+      summaryZh: "上午 9:00 签到，10:00 开始；分为 5–6 岁、7–9 岁及 10–12 岁三个组别。",
+      introEn:
+        "Held on the temple grounds on 4 January 2026, the Samnak Sambodhi Children’s Colouring Contest brought together young participants and families for a joyful morning of creativity in a peaceful temple setting.",
+      introZh:
+        "2026 年 1 月 4 日举办的三宝寺儿童填色比赛，旨在让不同年龄层的小朋友与家长在清净友善的寺院环境中欢聚一堂，通过绘画与色彩培养专注力与欢喜心。",
+      highlightsEn: [
+        "Schedule: Registration at 9:00 am, contest from 10:00 am",
+        "Age Categories: 5–6 years, 7–9 years, and 10–12 years",
+        "Participants brought their own colour pencils or crayons",
+        "Event inquiry contact on earlier notice: Joyce (012-2893435)"
+      ],
+      highlightsZh: [
+        "活动时间：上午 9 时签到，上午 10 时正式开始",
+        "参赛组别：5–6 岁、7–9 岁、10–12 岁",
+        "参赛者自备彩色笔或蜡笔",
+        "原公告咨询联络：Joyce（012-2893435）"
+      ]
+    },
+    {
+      slug: "vesak-celebration",
+      badgeType: "archive",
+      badgeEn: "Archive",
+      badgeZh: "历史存档",
+      titleEn: "Vesak celebration",
+      titleZh: "卫塞节庆典（Vesak Day）",
+      dateEn: "12 May 2025",
+      dateZh: "2025 年 5 月 12 日",
+      location: "Samnak Sambodhi Buddhist Temple, Taman Desa Jaya",
+      image: "./assets/images/monks-main-altar.png",
+      summaryEn: "12 May 2025 · Past observance",
+      summaryZh: "2025 年 5 月 12 日 · 历史佛教庆典回顾",
+      introEn:
+        "Vesak Day is one of the most significant observances in Buddhism, commemorating the birth, enlightenment, and passing into Parinibbāna of Gautama Buddha. Devotees gathered at Samnak Sambodhi Temple for chanting, offerings, and peaceful reflection.",
+      introZh:
+        "卫塞节（Vesak Day）是佛教界最重要的节日之一，纪念释迦牟尼佛诞生、成道与涅槃。信众们在三宝寺齐聚一堂，参与诵经、浴佛、献花供养与静心修持，感恩佛陀的智慧与慈悲。",
+      highlightsEn: [
+        "Commemorates the birth, enlightenment, and Parinibbāna of Gautama Buddha",
+        "Community chanting, floral & incense offerings, and meritorious deeds",
+        "Welcomed families, regular devotees, and first-time visitors alike"
+      ],
+      highlightsZh: [
+        "纪念佛陀诞生、成道与涅槃三大圣日",
+        "共修诵经、献花供灯与布施修福",
+        "欢迎十方信众与初次到访者共同参与"
+      ]
+    },
+    {
+      slug: "uposatha-gathering",
+      badgeType: "archive",
+      badgeEn: "Archive",
+      badgeZh: "历史存档",
+      titleEn: "Uposatha gathering",
+      titleZh: "布萨日共修（Uposatha Day）",
+      dateEn: "6 October 2025",
+      dateZh: "2025 年 10 月 6 日",
+      location: "Samnak Sambodhi Buddhist Temple, Main Hall",
+      image: "./assets/images/monks-flower-offerings.png",
+      summaryEn: "6 October 2025 · Past observance",
+      summaryZh: "2025 年 10 月 6 日 · 历史共修回顾",
+      introEn:
+        "Uposatha Day is a traditional Buddhist observance dedicated to spiritual reflection, meditation, precept observance, and renewing one’s commitment to the Dhamma. Our community gathered on 6 October 2025 for a serene day of practice.",
+      introZh:
+        "布萨日（Uposatha Day）是南传佛教传统中用于省思、禅修、持戒与重温佛法教诲的重要日子。2025 年 10 月 6 日，僧团与信众在寺院大殿共同诵经禅修，培植正念与清净心。",
+      highlightsEn: [
+        "Dedicated to spiritual reflection, chanting, and meditation",
+        "Opportunity for lay devotees to deepen mindfulness and Dhamma understanding",
+        "Held regularly on lunar observance days throughout the year"
+      ],
+      highlightsZh: [
+        "专注于心灵省思、诵经与禅修练习",
+        "让在家居士深入体会正念与佛法实践",
+        "寺院于全年农历月圆/新月布萨日定期举行"
+      ]
+    },
+    {
+      slug: "kathina-celebration",
+      badgeType: "archive",
+      badgeEn: "Archive",
+      badgeZh: "历史存档",
+      titleEn: "Kathina celebration",
+      titleZh: "迦絺那衣供养法会（Kathina Day）",
+      dateEn: "10 November 2024",
+      dateZh: "2024 年 11 月 10 日",
+      location: "Samnak Sambodhi Buddhist Temple, Taman Desa Jaya",
+      image: "./assets/images/offerings-ceremony.png",
+      summaryEn: "10 November 2024 · Past observance",
+      summaryZh: "2024 年 11 月 10 日 · 历史法会回顾",
+      introEn:
+        "Kathina is a cherished annual Theravāda Buddhist festival held after the three-month Vassa (Rains Retreat). It is a joyful time of giving (dāna), where lay devotees express gratitude to the Sangha by offering robes and requisites.",
+      introZh:
+        "迦絺那衣节（Kathina）是南传佛教在三个月雨安居（Vassa）圆满后举行的传统盛会。在这充满法喜的日子里，在家居士向僧团供养袈裟与日用资具，表达对僧宝的感恩与敬意。",
+      highlightsEn: [
+        "Celebrated following the completion of the annual Rains Retreat (Vassa)",
+        "Lay community offers Kathina robes and requisites to the bhikkhus",
+        "Fosters generosity (dāna), harmony, and gratitude within the community"
+      ],
+      highlightsZh: [
+        "于每年三个月雨安居圆满后隆重举行",
+        "在家居士欢喜供养袈裟与僧团所需物资",
+        "弘扬布施（Dāna）、感恩与社群和谐精神"
+      ]
+    }
+  ],
+
+  guideSteps: {
+    en: [
+      { title: "Kneel and Pay Respect", body: "Upon entering the main hall, gently kneel down and offer your gratitude to the Buddha statue. You may bow once or three times as a sign of respect and mindfulness." },
+      { title: "Take 13 Incense Sticks", body: "Go to the incense counter and take a bundle of 13 incense sticks." },
+      { title: "Go to the Main Cauldron", body: "Walk to the large sand-filled cauldron in front of the main hall. Hold the incense sticks, make a sincere wish or prayer, and place 3 sticks upright into the sand." },
+      { title: "Proceed to the Guanyin Statue", body: "Walk to the Guanyin (Avalokitesvara) statue, gently bow, and place 3 incense sticks into the incense burner in front of the statue." },
+      { title: "Go to the Side Area Near Guanyin", body: "Beside the Guanyin statue, you will find another incense burner. Place 3 incense sticks into this burner and offer a quiet prayer or wish." },
+      { title: "Visit the Four-Faced Buddha Statue", body: "Next to the second burner is the Four-Faced Buddha statue with four small burners (one for each face). Place 1 stick at each face (4 sticks total) to complete all 13 sticks." }
+    ],
+    zh: [
+      { title: "跪拜以示尊重", body: "进入大殿后，请轻轻跪拜，向佛像表达您的感恩之情。您可以鞠躬一次或三次，以示敬意和虔诚。" },
+      { title: "取香（13 支）", body: "前往香台，取 13 支香。" },
+      { title: "前往大鼎", body: "走到大殿前盛满沙子的大鼎前，手持香祈祷或许愿，将 3 支香竖直插入鼎中的沙子里。" },
+      { title: "前往观音像", body: "接着前往观音像前轻轻鞠躬，在观音像前的香炉中放入 3 支香。" },
+      { title: "前往观音像旁的侧区", body: "在观音像旁边会看到另一个香炉，再放入 3 支香，默默祈祷或许愿。" },
+      { title: "拜见四面佛", body: "第二个香炉旁是四面佛像，周围有四个小香炉分别对应四面。在每个香炉中各放 1 支香（共 4 支），即完成全部 13 支香的供奉。" }
+    ],
+    ms: [
+      { title: "Melutut dan Beri Penghormatan", body: "Apabila masuk ke dewan utama, melutut perlahan-lahan dan beri salam hormat kepada patung Buddha. Anda boleh tunduk sekali atau tiga kali." },
+      { title: "Ambil 13 Batang Kayu Colok", body: "Pergi ke kaunter kayu colok dan ambil segenggam yang mengandungi 13 batang kayu colok." },
+      { title: "Pergi ke Kawah Utama", body: "Berjalan ke kawah besar berisi pasir di hadapan dewan utama. Berdoa dengan ikhlas, kemudian letakkan 3 batang colok ke dalam pasir." },
+      { title: "Gerak ke Patung Guanyin", body: "Pergi ke patung Guanyin, tunduk dengan sopan, dan letakkan 3 batang kayu colok ke dalam bekas pembakar di hadapan patung Guanyin." },
+      { title: "Kawasan Sebelah Patung Guanyin", body: "Di sebelah patung Guanyin terdapat satu lagi bekas pembakar. Letakkan 3 batang kayu colok ke dalam pembakar itu." },
+      { title: "Kunjungi Buddha Berwajah Empat", body: "Di sebelah pembakar kedua terdapat patung Buddha berwajah empat dengan 4 bekas kecil. Letakkan 1 batang pada setiap pembakar (jumlah 4 batang) bagi melengkapkan 13 batang." }
+    ],
+    my: [
+      { title: "ဒူးထောက် ရှိခိုးပူဇော်ပါ", body: "ပင်မခန်းမထဲသို့ ဝင်ရောက်လာသောအခါ ညင်သာစွာ ဒူးထောက်ကာ ဗုဒ္ဓရုပ်ပွားတော်အား တစ်ကြိမ် သို့မဟုတ် သုံးကြိမ် ဦးညွှတ်ရှိခိုးပါ။" },
+      { title: "နံ့သာချောင်း ၁၃ ချောင်း ယူပါ", body: "နံ့သာခုံသို့သွားပြီး အမွှေးတိုင် ၁၃ ချောင်းကို ယူပါ။" },
+      { title: "ပင်မသဲအိုးကြီးသို့ သွားပါ", body: "ပင်မခန်းမရှေ့ရှိ သဲပြည့်အိုးကြီးတွင် ဆုတောင်းမေတ္တာပို့သ၍ နံ့သာချောင်း ၃ ချောင်း ထွန်းညှိပူဇော်ပါ။" },
+      { title: "ဂွမ်ယင်ရုပ်တုသို့ သွားပါ", body: "ဂွမ်ယင်ရုပ်တုရှေ့တွင် ဦးညွှတ်ပြီး နံ့သာချောင်း ၃ ချောင်းကို အိုးထဲသို့ ထည့်ပူဇော်ပါ။" },
+      { title: "ဂွမ်ယင်ဘေးရှိ နေရာသို့ သွားပါ", body: "ဂွမ်ယင်ရုပ်တုဘေးရှိ နောက်ထပ်နံ့သာအိုးထဲသို့ နံ့သာချောင်း ၃ ချောင်း ထည့်၍ ဆုတောင်းပါ။" },
+      { title: "လေးမျက်နှာဘုရားသို့ သွားပါ", body: "မျက်နှာတစ်ခုစီအတွက် နံ့သာအိုး ၄ ခုရှိရာ တစ်အိုးလျှင် ၁ ချောင်းစီ (စုစုပေါင်း ၄ ချောင်း) ထည့်၍ စုစုပေါင်း ၁၃ ချောင်း ပူဇော်မှု ပြီးမြောက်ပါသည်။" }
+    ]
+  }
+};
