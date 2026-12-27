@@ -1,182 +1,414 @@
 (function () {
   const DATA = window.TEMPLE_DATA;
   const LANGS = ["en", "zh", "ms", "my"];
-  const LOCALE = { en: "en-GB", zh: "zh-CN", ms: "ms-MY", my: "my-MM-u-nu-mymr" };
   const STICKS = [0, 0, 3, 3, 3, 4]; // sticks placed at each guide step
-  const TITLES = { home: "nav_home", visit: "nav_visit", guide: "nav_guide", activities: "nav_activities", about: "nav_about", photos: "nav_gallery", contact: "nav_contact" };
-  const PAGES = Object.keys(TITLES);
-  const $ = (id) => document.getElementById(id);
-
   // Storage can be blocked (private mode), so never depend on it.
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
   };
+  // Language: ?lang= link, then the visitor's last choice, then the browser.
+  let currentLang = [new URLSearchParams(location.search).get("lang"), store.get("lang"), ...(navigator.languages || [])]
+    .map((w) => (w || "").slice(0, 2).toLowerCase())
+    .find((w) => LANGS.includes(w)) || "en";
+  let currentGuideLang = currentLang;
+  let photoIdx = 0;
+  const MY_MONTHS = ["ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်", "ဇူလိုင်", "ဩဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"];
 
-  // Language: ?lang= link first, then the visitor's last choice, then the browser.
-  function pickLang() {
-    const wanted = [new URLSearchParams(location.search).get("lang"), store.get("lang"), ...(navigator.languages || [])];
-    for (const w of wanted) {
-      const code = (w || "").slice(0, 2).toLowerCase();
-      if (LANGS.includes(code)) return code;
-    }
-    return "en";
+  const PAGES = [
+    { id: "home", labelKey: "nav_home" },
+    { id: "about", labelKey: "nav_about" },
+    { id: "gallery", labelKey: "nav_gallery" },
+    { id: "notices", labelKey: "nav_notices" },
+    { id: "visit", labelKey: "nav_visit" },
+    { id: "guide", labelKey: "nav_guide" }
+  ];
+  let currentPageId = "home";
+
+  const mainView = document.getElementById("main-view");
+  const detailView = document.getElementById("event-detail-view");
+  const detailCard = document.getElementById("event-detail-card");
+  const prevBtn = document.getElementById("prev-event-btn");
+  const nextBtn = document.getElementById("next-event-btn");
+  const backBtn = document.getElementById("back-to-archive-btn");
+  const prevPageBtn = document.getElementById("prev-page-btn");
+  const nextPageBtn = document.getElementById("next-page-btn");
+  const pageIndicator = document.getElementById("page-indicator");
+
+  const galleryGrid = document.getElementById("gallery-grid");
+  const archiveGrid = document.getElementById("event-archive-grid");
+  const etiquetteList = document.getElementById("etiquette-list");
+  const guideStepsEl = document.getElementById("guide-steps");
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  function t(key) {
+    return (DATA.i18n[currentLang] && DATA.i18n[currentLang][key]) || DATA.i18n.en[key] || key;
   }
 
-  let lang = pickLang();
-  let step = -1;
-  let photo = 0;
+  // Not every browser ships Burmese locale data, so convert digits and dates here.
+  function burmese(n) {
+    return String(n).replace(/\d/g, (d) => "၀၁၂၃၄၅၆၇၈၉"[d]);
+  }
 
-  const t = (key) => DATA.i18n[lang][key] ?? DATA.i18n.en[key] ?? key;
-  const num = (n) => new Intl.NumberFormat(LOCALE[lang]).format(n);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const date = (iso) => new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+  function num(n) {
+    return currentLang === "my" ? burmese(n) : String(n);
+  }
 
-  function render() {
-    document.documentElement.lang = { zh: "zh-CN", my: "my" }[lang] || lang;
-    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
-    document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
-    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    $("copy-status").textContent = "";
-
-    $("etiquette").innerHTML = DATA.etiquette[lang].map((x) => `<li>${esc(x)}</li>`).join("");
-    $("steps").innerHTML = DATA.guideSteps[lang].map((s, i) => `
-      <li><button type="button" data-step="${i}">
-        <span class="step-title">${esc(s.title)}</span>
-        <span class="step-body">${esc(s.body)}</span>
-        ${STICKS[i] ? `<span class="step-count">${esc(t("step_sticks").replace("{n}", num(STICKS[i])))}</span>` : ""}
-      </button></li>`).join("");
-    $("events").innerHTML = DATA.events.map((e) => `
-      <li><a href="#event/${e.slug}">
-        <img src="${e.image}" alt="" loading="lazy" />
-        <span><strong>${esc(e.title[lang])}</strong><time datetime="${e.date}">${esc(date(e.date))}</time></span>
-      </a></li>`).join("");
-    $("gallery").innerHTML = DATA.gallery.map((g, i) => `
-      <li><button type="button" data-photo="${i}">
-        <img src="${g.src}" alt="" loading="lazy" /><span>${esc(g.caption[lang])}</span>
-      </button></li>`).join("");
-
-    showStep(step);
-    status();
-    route(false);
+  function updateStatus() {
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Kuala_Lumpur" }).format(new Date()));
+    const open = hour >= 7 && hour < 19;
+    const el = document.getElementById("open-status");
+    el.textContent = t(open ? "open_now" : "closed_now");
+    el.className = open ? "open" : "closed";
   }
 
   function showStep(i) {
-    step = i;
-    const lit = STICKS.slice(0, i + 1).reduce((a, b) => a + b, 0);
-    [...$("sticks").children].forEach((s, n) => s.classList.toggle("lit", n < lit));
-    document.querySelectorAll("[data-step]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.step) === i));
-    $("count").textContent = t("sticks_placed").replace("{n}", num(lit));
+    const lit = STICKS.slice(0, i + 1).reduce((sum, n) => sum + n, 0);
+    document.querySelectorAll(".sticks i").forEach((s, n) => s.classList.toggle("lit", n < lit));
+    guideStepsEl.querySelectorAll(".step-card").forEach((card, n) => card.setAttribute("aria-pressed", n === i));
+    const words = DATA.i18n[currentGuideLang].sticks_placed;
+    document.getElementById("stick-count").textContent = words.replace("{n}", currentGuideLang === "my" ? burmese(lit) : lit);
   }
 
-  function status() {
-    const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Kuala_Lumpur" }).format(new Date()));
-    const open = hour >= 7 && hour < 19;
-    $("open-status").textContent = t(open ? "open_now" : "closed_now");
-    $("open-status").className = open ? "open" : "closed";
+  function eventText(ev) {
+    if (currentLang === "zh") return { title: ev.titleZh, summary: ev.summaryZh, intro: ev.introZh, highlights: ev.highlightsZh, badge: ev.badgeZh, date: ev.dateZh };
+    const en = { title: ev.titleEn, summary: ev.summaryEn, intro: ev.introEn, highlights: ev.highlightsEn, badge: ev.badgeEn, date: ev.dateEn };
+    if (currentLang === "en") return en;
+    const day = new Date(ev.dateEn);
+    const date = currentLang === "ms"
+      ? new Intl.DateTimeFormat("ms-MY", { dateStyle: "long" }).format(day)
+      : `${burmese(day.getFullYear())} ခုနှစ်၊ ${MY_MONTHS[day.getMonth()]} ${burmese(day.getDate())} ရက်`;
+    return { ...en, ...DATA.extra.events[ev.slug][currentLang], date };
   }
 
-  function route(move) {
-    const hash = location.hash.slice(1);
-    const ev = DATA.events.find((e) => hash === `event/${e.slug}`);
-    // "#past" is a spot inside the activities page; anything unknown goes home.
-    const page = ev ? "activities" : hash === "past" ? "activities" : PAGES.includes(hash) ? hash : "home";
+  function caption(idx) {
+    return DATA.extra.captions[idx][currentLang];
+  }
 
-    PAGES.forEach((id) => ($(id).hidden = !!ev || id !== page));
-    $("event-view").hidden = !ev;
-    document.querySelectorAll("#nav a").forEach((a) => {
-      if (a.hash === `#${page}`) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
+  function applyTranslations() {
+    document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === currentLang);
+      b.setAttribute("aria-pressed", b.dataset.lang === currentLang);
+    });
+    document.getElementById("copy-status").textContent = "";
+    updateStatus();
+    renderGallery();
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+    renderEtiquette();
+    renderArchiveCards();
+    updatePagePager();
+    if (!detailView.hidden) {
+      const slug = getEventSlugFromHash();
+      if (slug) renderEventDetail(slug);
+    }
+  }
+
+  function renderEtiquette() {
+    const items = DATA.etiquette[currentLang] || DATA.etiquette.en;
+    etiquetteList.innerHTML = items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  }
+
+  function showPhoto(idx) {
+    photoIdx = (idx + DATA.gallery.length) % DATA.gallery.length;
+    lightboxImg.src = DATA.gallery[photoIdx].src;
+    lightboxImg.alt = caption(photoIdx);
+    lightboxCaption.textContent = caption(photoIdx);
+  }
+
+  function renderGallery() {
+    galleryGrid.innerHTML = DATA.gallery
+      .map(
+        (item, idx) => `
+      <button type="button" class="gallery-item" data-gallery-idx="${idx}">
+        <img src="${item.src}" alt="" loading="lazy" />
+        <div class="gallery-item-caption">${escapeHtml(caption(idx))}</div>
+      </button>`
+      )
+      .join("");
+
+    galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showPhoto(Number(btn.dataset.galleryIdx));
+        lightbox.hidden = false;
+        lightboxClose.focus();
+      });
+    });
+  }
+
+  function renderArchiveCards() {
+    archiveGrid.innerHTML = DATA.events
+      .map((ev) => {
+        const badgeClass = ev.badgeType === "past" ? "badge-past" : "badge-archive";
+        const { badge: badgeText, title, summary } = eventText(ev);
+        return `
+        <button type="button" class="event-card" data-event-slug="${ev.slug}">
+          <img class="event-card-thumb" src="${ev.image}" alt="${escapeHtml(title)}" loading="lazy" />
+          <div class="event-card-body">
+            <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+            <h4>${escapeHtml(title)}</h4>
+            <p class="event-card-meta">${escapeHtml(summary)}</p>
+            <span class="event-card-cta">${escapeHtml(t("view_details"))}</span>
+          </div>
+        </button>`;
+      })
+      .join("");
+
+    archiveGrid.querySelectorAll(".event-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        openEventPage(card.dataset.eventSlug);
+      });
+    });
+  }
+
+  function renderGuide(lang) {
+    currentGuideLang = lang;
+    document.querySelectorAll(".guide-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.guideLang === lang);
+    });
+    const steps = DATA.guideSteps[lang] || DATA.guideSteps.en;
+    guideStepsEl.innerHTML = steps
+      .map(
+        (step, idx) => `
+      <article class="step-card" role="button" tabindex="0" aria-pressed="false">
+        <span class="step-num">${idx + 1}</span>
+        <h3>${escapeHtml(step.title)}</h3>
+        <p>${escapeHtml(step.body)}</p>
+      </article>`
+      )
+      .join("");
+    guideStepsEl.querySelectorAll(".step-card").forEach((card, idx) => {
+      card.addEventListener("click", () => showStep(idx));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showStep(idx); }
+      });
+    });
+    showStep(-1);
+  }
+
+  function renderEventDetail(slug) {
+    const index = DATA.events.findIndex((e) => e.slug === slug);
+    if (index === -1) {
+      showMainView();
+      return;
+    }
+
+    const ev = DATA.events[index];
+    const isZh = currentLang === "zh";
+    const badgeClass = ev.badgeType === "past" ? "badge-past" : "badge-archive";
+
+    const { title, intro, highlights, badge, date } = eventText(ev);
+    const secondaryTitle = isZh ? ev.titleEn : ev.titleZh;
+    const highlightsTitle = t("highlights");
+    const archiveNote = t("archive_note");
+
+    detailCard.innerHTML = `
+      <img class="detail-hero-img" src="${ev.image}" alt="${escapeHtml(title)}" />
+      <div class="detail-content">
+        <span class="badge ${badgeClass}">${escapeHtml(badge)}</span>
+        <h1 tabindex="-1">${escapeHtml(title)}</h1>
+        <div class="detail-meta-row">
+          <span>📅 ${escapeHtml(date)}</span>
+          <span>📍 ${escapeHtml(ev.location)}</span>
+          <span>☸ ${escapeHtml(secondaryTitle)}</span>
+        </div>
+        <p class="detail-intro">${escapeHtml(intro)}</p>
+        <div class="detail-highlights">
+          <h3>${escapeHtml(highlightsTitle)}</h3>
+          <ul>
+            ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+          </ul>
+        </div>
+        <p class="detail-archive-note">${escapeHtml(archiveNote)}</p>
+      </div>
+    `;
+
+    const prevEv = DATA.events[(index - 1 + DATA.events.length) % DATA.events.length];
+    const nextEv = DATA.events[(index + 1) % DATA.events.length];
+    prevBtn.textContent = `← ${eventText(prevEv).title}`;
+    nextBtn.textContent = `${eventText(nextEv).title} →`;
+    prevBtn.onclick = () => openEventPage(prevEv.slug);
+    nextBtn.onclick = () => openEventPage(nextEv.slug);
+
+    mainView.hidden = true;
+    detailView.hidden = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function updatePagePager() {
+    const idx = PAGES.findIndex((p) => p.id === currentPageId);
+    const safeIdx = idx === -1 ? 0 : idx;
+    pageIndicator.textContent = `${safeIdx + 1} / ${PAGES.length}`;
+
+    if (safeIdx > 0) {
+      const prev = PAGES[safeIdx - 1];
+      prevPageBtn.disabled = false;
+      prevPageBtn.textContent = `← ${t("prev_label")}: ${t(prev.labelKey)}`;
+      prevPageBtn.onclick = () => navigateToPage(prev.id);
+    } else {
+      prevPageBtn.disabled = true;
+      prevPageBtn.textContent = `← ${t("prev_label")}`;
+      prevPageBtn.onclick = null;
+    }
+
+    if (safeIdx < PAGES.length - 1) {
+      const next = PAGES[safeIdx + 1];
+      nextPageBtn.disabled = false;
+      nextPageBtn.textContent = `${t("next_label")}: ${t(next.labelKey)} →`;
+      nextPageBtn.onclick = () => navigateToPage(next.id);
+    } else {
+      const home = PAGES[0];
+      nextPageBtn.disabled = false;
+      nextPageBtn.textContent = `${t("nav_home")} ↺`;
+      nextPageBtn.onclick = () => navigateToPage(home.id);
+    }
+  }
+
+  function showPage(pageId) {
+    const validPage = PAGES.some((p) => p.id === pageId) ? pageId : "home";
+    currentPageId = validPage;
+    detailView.hidden = true;
+    mainView.hidden = false;
+
+    document.querySelectorAll(".page-section").forEach((section) => {
+      section.classList.toggle("active-page", section.dataset.page === validPage);
     });
 
-    const i = PAGES.indexOf(page);
-    const link = (el, id, text) => {
-      el.hidden = !id;
-      if (id) { el.href = `#${id}`; el.textContent = text(t(TITLES[id])); }
-    };
-    document.querySelector(".pager").hidden = !!ev;
-    link($("page-prev"), PAGES[i - 1], (name) => `← ${t("page_prev")}: ${name}`);
-    link($("page-next"), PAGES[i + 1], (name) => `${t("page_next")}: ${name} →`);
-    $("page-count").textContent = `${num(i + 1)} / ${num(PAGES.length)}`;
+    document.querySelectorAll(".main-nav a[data-page-link]").forEach((link) => {
+      link.classList.toggle("active", link.dataset.pageLink === validPage);
+    });
 
-    if (ev) {
-      $("event-view").innerHTML = `
-        <p><a class="btn" href="#past">${esc(t("back"))}</a></p>
-        <h1 tabindex="-1">${esc(ev.title[lang])}</h1>
-        <p><time datetime="${ev.date}">${esc(date(ev.date))}</time></p>
-        <img src="${ev.image}" alt="" />
-        <p>${esc(ev.text[lang])}</p>
-        <ul>${ev.points[lang].map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
+    updatePagePager();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function navigateToPage(pageId) {
+    window.location.hash = `#${pageId}`;
+  }
+
+  function showMainView() {
+    showPage(currentPageId);
+  }
+
+  function openEventPage(slug) {
+    window.location.hash = `#event/${slug}`;
+  }
+
+  function getEventSlugFromHash() {
+    const match = window.location.hash.match(/^#event\/([a-z0-9-]+)$/);
+    return match ? match[1] : null;
+  }
+
+  function handleHashChange() {
+    const slug = getEventSlugFromHash();
+    if (slug) {
+      document.querySelectorAll(".main-nav a[data-page-link]").forEach((link) => {
+        link.classList.toggle("active", link.dataset.pageLink === "notices");
+      });
+      renderEventDetail(slug);
+      return;
     }
-    if (!move) return;
-    scrollTo({ top: 0, behavior: "instant" });
-    if (hash === "past") $("past").scrollIntoView({ behavior: "instant" });
-    (ev ? $("event-view").querySelector("h1") : $("main")).focus({ preventScroll: true });
+
+    const rawHash = window.location.hash.replace(/^#/, "");
+    const targetPage = PAGES.some((p) => p.id === rawHash) ? rawHash : "home";
+    showPage(targetPage);
   }
 
-  function showPhoto(i) {
-    photo = (i + DATA.gallery.length) % DATA.gallery.length;
-    const g = DATA.gallery[photo];
-    $("lb-img").src = g.src;
-    $("lb-img").alt = g.caption[lang];
-    $("lb-cap").textContent = g.caption[lang];
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
   }
 
-  function setMenu(open) {
-    $("menu-btn").setAttribute("aria-expanded", open);
-    $("nav").classList.toggle("open", open);
-  }
+  // Event listeners
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentLang = btn.dataset.lang;
+      store.set("lang", currentLang);
+      const url = new URL(location.href);
+      url.searchParams.set("lang", currentLang);
+      history.replaceState(null, "", url);
+      applyTranslations();
+      renderGuide(currentLang);
+    });
+  });
 
+  document.querySelectorAll(".guide-tab").forEach((tab) => {
+    tab.addEventListener("click", () => renderGuide(tab.dataset.guideLang));
+  });
+
+  backBtn.addEventListener("click", () => {
+    navigateToPage("notices");
+  });
+
+  document.querySelectorAll(".main-nav a, #brand-home-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!detailView.hidden) {
+        detailView.hidden = true;
+        mainView.hidden = false;
+      }
+    });
+  });
+
+  lightboxClose.addEventListener("click", () => {
+    lightbox.hidden = true;
+  });
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.hidden = true;
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) lightbox.hidden = true;
+  });
+
+  window.addEventListener("hashchange", handleHashChange);
+
+  document.getElementById("sticks").innerHTML = "<i></i>".repeat(13);
+  document.getElementById("lb-prev").addEventListener("click", () => showPhoto(photoIdx - 1));
+  document.getElementById("lb-next").addEventListener("click", () => showPhoto(photoIdx + 1));
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "ArrowLeft") showPhoto(photoIdx - 1);
+    if (e.key === "ArrowRight") showPhoto(photoIdx + 1);
+  });
+
+  const sizeBtn = document.getElementById("size-btn");
   function setSize(big) {
     document.documentElement.classList.toggle("big", big);
-    $("size-btn").setAttribute("aria-pressed", big);
+    sizeBtn.setAttribute("aria-pressed", big);
   }
-
-  $("sticks").innerHTML = "<i></i>".repeat(13);
-
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-lang],[data-step],[data-photo]");
-    if (!b) return;
-    if (b.dataset.lang) {
-      lang = b.dataset.lang;
-      store.set("lang", lang);
-      const url = new URL(location.href);
-      url.searchParams.set("lang", lang);
-      history.replaceState(null, "", url);
-      render();
-    } else if (b.dataset.step) {
-      showStep(Number(b.dataset.step));
-    } else {
-      showPhoto(Number(b.dataset.photo));
-      $("lightbox").showModal();
-    }
-  });
-
-  $("lb-prev").addEventListener("click", () => showPhoto(photo - 1));
-  $("lb-next").addEventListener("click", () => showPhoto(photo + 1));
-  $("lightbox").addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") showPhoto(photo - 1);
-    if (e.key === "ArrowRight") showPhoto(photo + 1);
-  });
-  $("menu-btn").addEventListener("click", () => setMenu($("menu-btn").getAttribute("aria-expanded") !== "true"));
-  $("nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  $("size-btn").addEventListener("click", () => {
+  sizeBtn.addEventListener("click", () => {
     const big = !document.documentElement.classList.contains("big");
     setSize(big);
     store.set("big", big ? "1" : "");
   });
-  $("copy-btn").addEventListener("click", async () => {
+  setSize(store.get("big") === "1");
+
+  document.getElementById("copy-btn").addEventListener("click", async () => {
+    const dd = document.querySelector("#visit .info-list dd");
     try {
-      await navigator.clipboard.writeText($("address").textContent);
-      $("copy-status").textContent = t("copied");
+      await navigator.clipboard.writeText(dd.textContent.trim());
+      document.getElementById("copy-status").textContent = t("copied");
     } catch {
-      getSelection().selectAllChildren($("address"));
+      getSelection().selectAllChildren(dd);
     }
   });
-  addEventListener("hashchange", () => route(true));
+  setInterval(updateStatus, 60000);
 
-  setSize(store.get("big") === "1");
-  render();
-  if (location.hash) route(true);
-  setInterval(status, 60000);
+  // Initial render
+  applyTranslations();
+  renderGuide(currentGuideLang);
+  handleHashChange();
 })();
