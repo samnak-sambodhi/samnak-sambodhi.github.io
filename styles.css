@@ -865,3 +865,36 @@ html.big { font-size: 122%; }
 .step-card[aria-pressed="true"] { border-color: var(--terracotta); box-shadow: 0 0 0 2px var(--terracotta); }
 @media (max-width: 480px) { .site-header { position: static; } .lang-switcher { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .page-section { animation: none; } }
+
+/* Design pass: colours taken from the temple itself (yellow gable, maroon robes) */
+:root { --bg: #fffdf7; --bg-alt: #fbefc4; --ink: #241a12; --ink-muted: #55483b; --terracotta: #7a2a1d; --gold: #805900; --gold-soft: #fcebaa; --border: #e9dcb8; --radius: 8px; }
+.site-header { background: rgba(255, 253, 247, .97); border-bottom: 4px solid #f2c94c; }
+.brand-mark { background: var(--terracotta); color: #ffd65a; border: 0; }
+.btn-primary:hover { background: #5c1d13; }
+.btn, .meta-pill, .lang-switcher, .lang-btn, .size-btn { border-radius: 6px; }
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: .95rem; }
+
+#home.hero { background: #f7d360; position: relative; }
+#home.hero.active-page { min-height: 0; }
+#home .eyebrow, #home .meta-label { color: var(--terracotta); }
+#home .hero-subtitle { color: var(--ink); }
+#home .meta-pill { background: transparent; border: 0; border-top: 1px solid rgba(36, 26, 18, .25); border-radius: 0; padding-inline: 0; }
+#home .btn-secondary { background: transparent; border: 2px solid var(--terracotta); color: var(--terracotta); }
+/* the photo sits in the shape of the temple gate's gable */
+.hero-figure { background: none; border: 0; box-shadow: none; padding: 0; }
+.hero-figure img { aspect-ratio: 1; border-radius: 0; clip-path: polygon(50% 0, 100% 28%, 100% 100%, 0 100%, 0 28%); }
+.hero-figure figcaption { color: var(--ink); }
+#main-view > #home + * { margin-top: 0; }
+.page-pager { padding-top: 1.5rem; }
+
+#guide.active-page { background: #6b1f18; color: #fff6dc; margin-bottom: 0; }
+#guide .eyebrow, #guide .section-desc { color: #ffe08a; }
+#guide .step-card { color: var(--ink); }
+#guide .guide-tab.active { background: #f7d360; border-color: #f7d360; color: var(--ink); }
+#guide .sticks i { background: #d9a878; }
+#guide .pot { background: #f7d360; border-top-color: #c99a2e; }
+
+.highlight-card { box-shadow: none; border-width: 0 0 0 4px; border-color: #f2c94c; border-radius: 0; }
+.card, .current-notice-card { box-shadow: none; }
+@media (max-width: 860px) { .hero-figure { order: -1; } .hero-figure img { aspect-ratio: 4 / 3; } }
+.page-section { scroll-margin-top: 8rem; }
