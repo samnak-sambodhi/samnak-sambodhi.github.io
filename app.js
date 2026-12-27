@@ -1,315 +1,162 @@
 (function () {
   const DATA = window.TEMPLE_DATA;
-  let currentLang = "en";
-  let currentGuideLang = "en";
+  const LANGS = ["en", "zh", "ms", "my"];
+  const LOCALE = { en: "en-GB", zh: "zh-CN", ms: "ms-MY", my: "my-MM-u-nu-mymr" };
+  const STICKS = [0, 0, 3, 3, 3, 4]; // sticks placed at each guide step
+  const $ = (id) => document.getElementById(id);
 
-  const PAGES = [
-    { id: "home", labelKey: "nav_home" },
-    { id: "about", labelKey: "nav_about" },
-    { id: "gallery", labelKey: "nav_gallery" },
-    { id: "notices", labelKey: "nav_notices" },
-    { id: "visit", labelKey: "nav_visit" },
-    { id: "guide", labelKey: "nav_guide" }
-  ];
-  let currentPageId = "home";
+  // Storage can be blocked (private mode), so never depend on it.
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+  };
 
-  const mainView = document.getElementById("main-view");
-  const detailView = document.getElementById("event-detail-view");
-  const detailCard = document.getElementById("event-detail-card");
-  const prevBtn = document.getElementById("prev-event-btn");
-  const nextBtn = document.getElementById("next-event-btn");
-  const backBtn = document.getElementById("back-to-archive-btn");
-  const prevPageBtn = document.getElementById("prev-page-btn");
-  const nextPageBtn = document.getElementById("next-page-btn");
-  const pageIndicator = document.getElementById("page-indicator");
-
-  const galleryGrid = document.getElementById("gallery-grid");
-  const archiveGrid = document.getElementById("event-archive-grid");
-  const etiquetteList = document.getElementById("etiquette-list");
-  const guideStepsEl = document.getElementById("guide-steps");
-
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const lightboxClose = document.getElementById("lightbox-close");
-
-  function t(key) {
-    return (DATA.i18n[currentLang] && DATA.i18n[currentLang][key]) || DATA.i18n.en[key] || key;
+  // Language: ?lang= link first, then the visitor's last choice, then the browser.
+  function pickLang() {
+    const wanted = [new URLSearchParams(location.search).get("lang"), store.get("lang"), ...(navigator.languages || [])];
+    for (const w of wanted) {
+      const code = (w || "").slice(0, 2).toLowerCase();
+      if (LANGS.includes(code)) return code;
+    }
+    return "en";
   }
 
-  function applyTranslations() {
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      el.textContent = t(key);
-    });
-    renderEtiquette();
-    renderArchiveCards();
-    updatePagePager();
-    if (!detailView.hidden) {
-      const slug = getEventSlugFromHash();
-      if (slug) renderEventDetail(slug);
+  let lang = pickLang();
+  let step = -1;
+  let photo = 0;
+
+  const t = (key) => DATA.i18n[lang][key] ?? DATA.i18n.en[key] ?? key;
+  const num = (n) => new Intl.NumberFormat(LOCALE[lang]).format(n);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const date = (iso) => new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+
+  function render() {
+    document.documentElement.lang = { zh: "zh-CN", my: "my" }[lang] || lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    $("copy-status").textContent = "";
+
+    $("etiquette").innerHTML = DATA.etiquette[lang].map((x) => `<li>${esc(x)}</li>`).join("");
+    $("steps").innerHTML = DATA.guideSteps[lang].map((s, i) => `
+      <li><button type="button" data-step="${i}">
+        <span class="step-title">${esc(s.title)}</span>
+        <span class="step-body">${esc(s.body)}</span>
+        ${STICKS[i] ? `<span class="step-count">${esc(t("step_sticks").replace("{n}", num(STICKS[i])))}</span>` : ""}
+      </button></li>`).join("");
+    $("events").innerHTML = DATA.events.map((e) => `
+      <li><a href="#event/${e.slug}">
+        <img src="${e.image}" alt="" loading="lazy" />
+        <span><strong>${esc(e.title[lang])}</strong><time datetime="${e.date}">${esc(date(e.date))}</time></span>
+      </a></li>`).join("");
+    $("gallery").innerHTML = DATA.gallery.map((g, i) => `
+      <li><button type="button" data-photo="${i}">
+        <img src="${g.src}" alt="" loading="lazy" /><span>${esc(g.caption[lang])}</span>
+      </button></li>`).join("");
+
+    showStep(step);
+    status();
+    route(false);
+  }
+
+  function showStep(i) {
+    step = i;
+    const lit = STICKS.slice(0, i + 1).reduce((a, b) => a + b, 0);
+    [...$("sticks").children].forEach((s, n) => s.classList.toggle("lit", n < lit));
+    document.querySelectorAll("[data-step]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.step) === i));
+    $("count").textContent = t("sticks_placed").replace("{n}", num(lit));
+  }
+
+  function status() {
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Kuala_Lumpur" }).format(new Date()));
+    const open = hour >= 7 && hour < 19;
+    $("open-status").textContent = t(open ? "open_now" : "closed_now");
+    $("open-status").className = open ? "open" : "closed";
+  }
+
+  function route(move) {
+    const slug = location.hash.startsWith("#event/") ? location.hash.slice(7) : null;
+    const ev = DATA.events.find((e) => e.slug === slug);
+    const wasEvent = !$("event-view").hidden;
+    $("home-view").hidden = !!ev;
+    $("event-view").hidden = !ev;
+    if (ev) {
+      $("event-view").innerHTML = `
+        <p><a class="btn" href="#past">${esc(t("back"))}</a></p>
+        <h1 tabindex="-1">${esc(ev.title[lang])}</h1>
+        <p><time datetime="${ev.date}">${esc(date(ev.date))}</time></p>
+        <img src="${ev.image}" alt="" />
+        <p>${esc(ev.text[lang])}</p>
+        <ul>${ev.points[lang].map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
+      if (move) { scrollTo(0, 0); $("event-view").querySelector("h1").focus({ preventScroll: true }); }
+    } else if (move && wasEvent && location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
   }
 
-  function renderEtiquette() {
-    const items = DATA.etiquette[currentLang] || DATA.etiquette.en;
-    etiquetteList.innerHTML = items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  function showPhoto(i) {
+    photo = (i + DATA.gallery.length) % DATA.gallery.length;
+    const g = DATA.gallery[photo];
+    $("lb-img").src = g.src;
+    $("lb-img").alt = g.caption[lang];
+    $("lb-cap").textContent = g.caption[lang];
   }
 
-  function renderGallery() {
-    galleryGrid.innerHTML = DATA.gallery
-      .map(
-        (item, idx) => `
-      <button type="button" class="gallery-item" data-gallery-idx="${idx}">
-        <img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="lazy" />
-        <div class="gallery-item-caption">${escapeHtml(item.caption)}</div>
-      </button>`
-      )
-      .join("");
-
-    galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = DATA.gallery[Number(btn.dataset.galleryIdx)];
-        lightboxImg.src = item.src;
-        lightboxImg.alt = item.caption;
-        lightboxCaption.textContent = item.caption;
-        lightbox.hidden = false;
-      });
-    });
+  function setMenu(open) {
+    $("menu-btn").setAttribute("aria-expanded", open);
+    $("nav").classList.toggle("open", open);
   }
 
-  function renderArchiveCards() {
-    const isZh = currentLang === "zh";
-    archiveGrid.innerHTML = DATA.events
-      .map((ev) => {
-        const badgeClass = ev.badgeType === "past" ? "badge-past" : "badge-archive";
-        const badgeText = isZh ? ev.badgeZh : ev.badgeEn;
-        const title = isZh ? ev.titleZh : ev.titleEn;
-        const summary = isZh ? ev.summaryZh : ev.summaryEn;
-        return `
-        <button type="button" class="event-card" data-event-slug="${ev.slug}">
-          <img class="event-card-thumb" src="${ev.image}" alt="${escapeHtml(title)}" loading="lazy" />
-          <div class="event-card-body">
-            <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
-            <h4>${escapeHtml(title)}</h4>
-            <p class="event-card-meta">${escapeHtml(summary)}</p>
-            <span class="event-card-cta">${escapeHtml(t("view_details"))}</span>
-          </div>
-        </button>`;
-      })
-      .join("");
-
-    archiveGrid.querySelectorAll(".event-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        openEventPage(card.dataset.eventSlug);
-      });
-    });
+  function setSize(big) {
+    document.documentElement.classList.toggle("big", big);
+    $("size-btn").setAttribute("aria-pressed", big);
   }
 
-  function renderGuide(lang) {
-    currentGuideLang = lang;
-    document.querySelectorAll(".guide-tab").forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.guideLang === lang);
-    });
-    const steps = DATA.guideSteps[lang] || DATA.guideSteps.en;
-    guideStepsEl.innerHTML = steps
-      .map(
-        (step, idx) => `
-      <article class="step-card">
-        <span class="step-num">${idx + 1}</span>
-        <h3>${escapeHtml(step.title)}</h3>
-        <p>${escapeHtml(step.body)}</p>
-      </article>`
-      )
-      .join("");
-  }
+  $("sticks").innerHTML = "<i></i>".repeat(13);
 
-  function renderEventDetail(slug) {
-    const index = DATA.events.findIndex((e) => e.slug === slug);
-    if (index === -1) {
-      showMainView();
-      return;
-    }
-
-    const ev = DATA.events[index];
-    const isZh = currentLang === "zh";
-    const badgeClass = ev.badgeType === "past" ? "badge-past" : "badge-archive";
-
-    const title = isZh ? ev.titleZh : ev.titleEn;
-    const secondaryTitle = isZh ? ev.titleEn : ev.titleZh;
-    const date = isZh ? ev.dateZh : ev.dateEn;
-    const intro = isZh ? ev.introZh : ev.introEn;
-    const highlights = isZh ? ev.highlightsZh : ev.highlightsEn;
-    const highlightsTitle = isZh ? "活动要点" : "Event Highlights";
-    const archiveNote = isZh
-      ? "注：此页面为早期网站活动存档介绍，非当前开放报名或未来日程。"
-      : "Note: This is an archived past notice from the earlier website, not an active registration or future date.";
-
-    detailCard.innerHTML = `
-      <img class="detail-hero-img" src="${ev.image}" alt="${escapeHtml(title)}" />
-      <div class="detail-content">
-        <span class="badge ${badgeClass}">${escapeHtml(isZh ? ev.badgeZh : ev.badgeEn)}</span>
-        <h1>${escapeHtml(title)}</h1>
-        <div class="detail-meta-row">
-          <span>📅 ${escapeHtml(date)}</span>
-          <span>📍 ${escapeHtml(ev.location)}</span>
-          <span>☸ ${escapeHtml(secondaryTitle)}</span>
-        </div>
-        <p class="detail-intro">${escapeHtml(intro)}</p>
-        <div class="detail-highlights">
-          <h3>${escapeHtml(highlightsTitle)}</h3>
-          <ul>
-            ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-          </ul>
-        </div>
-        <p class="detail-archive-note">${escapeHtml(archiveNote)}</p>
-      </div>
-    `;
-
-    const prevEv = DATA.events[(index - 1 + DATA.events.length) % DATA.events.length];
-    const nextEv = DATA.events[(index + 1) % DATA.events.length];
-    prevBtn.textContent = `← ${isZh ? prevEv.titleZh : prevEv.titleEn}`;
-    nextBtn.textContent = `${isZh ? nextEv.titleZh : nextEv.titleEn} →`;
-    prevBtn.onclick = () => openEventPage(prevEv.slug);
-    nextBtn.onclick = () => openEventPage(nextEv.slug);
-
-    mainView.hidden = true;
-    detailView.hidden = false;
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
-  function updatePagePager() {
-    const idx = PAGES.findIndex((p) => p.id === currentPageId);
-    const safeIdx = idx === -1 ? 0 : idx;
-    pageIndicator.textContent = `${safeIdx + 1} / ${PAGES.length}`;
-
-    if (safeIdx > 0) {
-      const prev = PAGES[safeIdx - 1];
-      prevPageBtn.disabled = false;
-      prevPageBtn.textContent = `← ${t("prev_label")}: ${t(prev.labelKey)}`;
-      prevPageBtn.onclick = () => navigateToPage(prev.id);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang],[data-step],[data-photo]");
+    if (!b) return;
+    if (b.dataset.lang) {
+      lang = b.dataset.lang;
+      store.set("lang", lang);
+      const url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
+      render();
+    } else if (b.dataset.step) {
+      showStep(Number(b.dataset.step));
     } else {
-      prevPageBtn.disabled = true;
-      prevPageBtn.textContent = `← ${t("prev_label")}`;
-      prevPageBtn.onclick = null;
+      showPhoto(Number(b.dataset.photo));
+      $("lightbox").showModal();
     }
+  });
 
-    if (safeIdx < PAGES.length - 1) {
-      const next = PAGES[safeIdx + 1];
-      nextPageBtn.disabled = false;
-      nextPageBtn.textContent = `${t("next_label")}: ${t(next.labelKey)} →`;
-      nextPageBtn.onclick = () => navigateToPage(next.id);
-    } else {
-      const home = PAGES[0];
-      nextPageBtn.disabled = false;
-      nextPageBtn.textContent = `${t("nav_home")} ↺`;
-      nextPageBtn.onclick = () => navigateToPage(home.id);
+  $("lb-prev").addEventListener("click", () => showPhoto(photo - 1));
+  $("lb-next").addEventListener("click", () => showPhoto(photo + 1));
+  $("lightbox").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showPhoto(photo - 1);
+    if (e.key === "ArrowRight") showPhoto(photo + 1);
+  });
+  $("menu-btn").addEventListener("click", () => setMenu($("menu-btn").getAttribute("aria-expanded") !== "true"));
+  $("nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  $("size-btn").addEventListener("click", () => {
+    const big = !document.documentElement.classList.contains("big");
+    setSize(big);
+    store.set("big", big ? "1" : "");
+  });
+  $("copy-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("address").textContent);
+      $("copy-status").textContent = t("copied");
+    } catch {
+      getSelection().selectAllChildren($("address"));
     }
-  }
-
-  function showPage(pageId) {
-    const validPage = PAGES.some((p) => p.id === pageId) ? pageId : "home";
-    currentPageId = validPage;
-    detailView.hidden = true;
-    mainView.hidden = false;
-
-    document.querySelectorAll(".page-section").forEach((section) => {
-      section.classList.toggle("active-page", section.dataset.page === validPage);
-    });
-
-    document.querySelectorAll(".main-nav a[data-page-link]").forEach((link) => {
-      link.classList.toggle("active", link.dataset.pageLink === validPage);
-    });
-
-    updatePagePager();
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
-  function navigateToPage(pageId) {
-    window.location.hash = `#${pageId}`;
-  }
-
-  function showMainView() {
-    showPage(currentPageId);
-  }
-
-  function openEventPage(slug) {
-    window.location.hash = `#event/${slug}`;
-  }
-
-  function getEventSlugFromHash() {
-    const match = window.location.hash.match(/^#event\/([a-z0-9-]+)$/);
-    return match ? match[1] : null;
-  }
-
-  function handleHashChange() {
-    const slug = getEventSlugFromHash();
-    if (slug) {
-      document.querySelectorAll(".main-nav a[data-page-link]").forEach((link) => {
-        link.classList.toggle("active", link.dataset.pageLink === "notices");
-      });
-      renderEventDetail(slug);
-      return;
-    }
-
-    const rawHash = window.location.hash.replace(/^#/, "");
-    const targetPage = PAGES.some((p) => p.id === rawHash) ? rawHash : "home";
-    showPage(targetPage);
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#39;");
-  }
-
-  // Event listeners
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentLang = btn.dataset.lang;
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      applyTranslations();
-      renderGuide(currentLang);
-    });
   });
+  addEventListener("hashchange", () => route(true));
 
-  document.querySelectorAll(".guide-tab").forEach((tab) => {
-    tab.addEventListener("click", () => renderGuide(tab.dataset.guideLang));
-  });
-
-  backBtn.addEventListener("click", () => {
-    navigateToPage("notices");
-  });
-
-  document.querySelectorAll(".main-nav a, #brand-home-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (!detailView.hidden) {
-        detailView.hidden = true;
-        mainView.hidden = false;
-      }
-    });
-  });
-
-  lightboxClose.addEventListener("click", () => {
-    lightbox.hidden = true;
-  });
-
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) lightbox.hidden = true;
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !lightbox.hidden) lightbox.hidden = true;
-  });
-
-  window.addEventListener("hashchange", handleHashChange);
-
-  // Initial render
-  renderGallery();
-  applyTranslations();
-  renderGuide(currentGuideLang);
-  handleHashChange();
+  setSize(store.get("big") === "1");
+  render();
+  if (location.hash.startsWith("#event/")) route(true);
+  setInterval(status, 60000);
 })();
