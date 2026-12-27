@@ -3,6 +3,8 @@
   const LANGS = ["en", "zh", "ms", "my"];
   const LOCALE = { en: "en-GB", zh: "zh-CN", ms: "ms-MY", my: "my-MM-u-nu-mymr" };
   const STICKS = [0, 0, 3, 3, 3, 4]; // sticks placed at each guide step
+  const TITLES = { home: "nav_home", visit: "nav_visit", guide: "nav_guide", activities: "nav_activities", about: "nav_about", photos: "nav_gallery", contact: "nav_contact" };
+  const PAGES = Object.keys(TITLES);
   const $ = (id) => document.getElementById(id);
 
   // Storage can be blocked (private mode), so never depend on it.
@@ -75,11 +77,28 @@
   }
 
   function route(move) {
-    const slug = location.hash.startsWith("#event/") ? location.hash.slice(7) : null;
-    const ev = DATA.events.find((e) => e.slug === slug);
-    const wasEvent = !$("event-view").hidden;
-    $("home-view").hidden = !!ev;
+    const hash = location.hash.slice(1);
+    const ev = DATA.events.find((e) => hash === `event/${e.slug}`);
+    // "#past" is a spot inside the activities page; anything unknown goes home.
+    const page = ev ? "activities" : hash === "past" ? "activities" : PAGES.includes(hash) ? hash : "home";
+
+    PAGES.forEach((id) => ($(id).hidden = !!ev || id !== page));
     $("event-view").hidden = !ev;
+    document.querySelectorAll("#nav a").forEach((a) => {
+      if (a.hash === `#${page}`) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+
+    const i = PAGES.indexOf(page);
+    const link = (el, id, text) => {
+      el.hidden = !id;
+      if (id) { el.href = `#${id}`; el.textContent = text(t(TITLES[id])); }
+    };
+    document.querySelector(".pager").hidden = !!ev;
+    link($("page-prev"), PAGES[i - 1], (name) => `← ${t("page_prev")}: ${name}`);
+    link($("page-next"), PAGES[i + 1], (name) => `${t("page_next")}: ${name} →`);
+    $("page-count").textContent = `${num(i + 1)} / ${num(PAGES.length)}`;
+
     if (ev) {
       $("event-view").innerHTML = `
         <p><a class="btn" href="#past">${esc(t("back"))}</a></p>
@@ -88,10 +107,11 @@
         <img src="${ev.image}" alt="" />
         <p>${esc(ev.text[lang])}</p>
         <ul>${ev.points[lang].map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
-      if (move) { scrollTo(0, 0); $("event-view").querySelector("h1").focus({ preventScroll: true }); }
-    } else if (move && wasEvent && location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
+    if (!move) return;
+    scrollTo({ top: 0, behavior: "instant" });
+    if (hash === "past") $("past").scrollIntoView({ behavior: "instant" });
+    (ev ? $("event-view").querySelector("h1") : $("main")).focus({ preventScroll: true });
   }
 
   function showPhoto(i) {
@@ -157,6 +177,6 @@
 
   setSize(store.get("big") === "1");
   render();
-  if (location.hash.startsWith("#event/")) route(true);
+  if (location.hash) route(true);
   setInterval(status, 60000);
 })();

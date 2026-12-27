@@ -2,6 +2,8 @@ window.TEMPLE_DATA = {
   // Every visible text lives here, once per language: en, zh, ms, my.
   i18n: {
     en: {
+      nav_home: "Home",
+      page_prev: "Previous", page_next: "Next",
       skip: "Skip to content", menu: "Menu", text_size: "Larger text", language: "Language",
       nav_visit: "First visit", nav_guide: "Incense guide", nav_activities: "Activities", nav_about: "About", nav_gallery: "Photos", nav_contact: "Contact",
       hero_title: "Samnak Sambodhi Buddhist Temple",
@@ -25,6 +27,8 @@ window.TEMPLE_DATA = {
       footer_thanks: "With gratitude to Samnak Sambodhi Temple, Ms Lim Lee Took, Jackson Tan & Peggy (Photos & Info), Language Translators."
     },
     zh: {
+      nav_home: "首页",
+      page_prev: "上一页", page_next: "下一页",
       skip: "跳到正文", menu: "菜单", text_size: "放大字体", language: "语言",
       nav_visit: "初次到访", nav_guide: "上香指南", nav_activities: "活动", nav_about: "关于", nav_gallery: "照片", nav_contact: "联系",
       hero_title: "三宝寺 Samnak Sambodhi",
@@ -48,6 +52,8 @@ window.TEMPLE_DATA = {
       footer_thanks: "感恩 Samnak Sambodhi Temple, Ms Lim Lee Took, Jackson Tan & Peggy (Photos & Info), Language Translators。"
     },
     ms: {
+      nav_home: "Utama",
+      page_prev: "Sebelumnya", page_next: "Seterusnya",
       skip: "Langkau ke kandungan", menu: "Menu", text_size: "Besarkan teks", language: "Bahasa",
       nav_visit: "Lawatan pertama", nav_guide: "Panduan colok", nav_activities: "Aktiviti", nav_about: "Tentang", nav_gallery: "Gambar", nav_contact: "Hubungi",
       hero_title: "Kuil Buddha Samnak Sambodhi",
@@ -71,6 +77,8 @@ window.TEMPLE_DATA = {
       footer_thanks: "Dengan penghargaan kepada Samnak Sambodhi Temple, Ms Lim Lee Took, Jackson Tan & Peggy (Photos & Info), Language Translators."
     },
     my: {
+      nav_home: "ပင်မ",
+      page_prev: "ယခင်စာမျက်နှာ", page_next: "နောက်စာမျက်နှာ",
       skip: "အကြောင်းအရာသို့ ကျော်သွားရန်", menu: "မီနူး", text_size: "စာလုံးကြီးရန်", language: "ဘာသာစကား",
       nav_visit: "ပထမအကြိမ် လာရောက်ခြင်း", nav_guide: "နံ့သာပူဇော်နည်း", nav_activities: "လှုပ်ရှားမှုများ", nav_about: "ကျောင်းအကြောင်း", nav_gallery: "ဓာတ်ပုံများ", nav_contact: "ဆက်သွယ်ရန်",
       hero_title: "Samnak Sambodhi ဗုဒ္ဓဘာသာ ကျောင်းတော်",

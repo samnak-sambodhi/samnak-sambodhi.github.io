@@ -43,6 +43,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .nav a { padding-block: .55rem; color: var(--ink); text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
+.nav a[aria-current] { color: var(--robe); font-weight: 600; box-shadow: inset 0 -3px var(--robe); }
+#main:focus { outline: none; }
+#main > section:not(.hero), #home { min-height: 60vh; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-block: 1.5rem; }
+#page-next { margin-inline-start: auto; }
 #menu-btn { display: none; }
 
 .hero { background: var(--wall); }
