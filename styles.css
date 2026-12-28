@@ -898,3 +898,7 @@ html.big { font-size: 122%; }
 .card, .current-notice-card { box-shadow: none; }
 @media (max-width: 860px) { .hero-figure { order: -1; } .hero-figure img { aspect-ratio: 4 / 3; } }
 .page-section { scroll-margin-top: 8rem; }
+
+/* group photos: show everyone, without cropping the edges */
+.detail-hero-img[src$="colouring-contest-2026.jpg"] { max-height: none; height: auto; }
+.event-card-thumb[src$="colouring-contest-2026.jpg"] { object-fit: contain; background: var(--bg-alt); }

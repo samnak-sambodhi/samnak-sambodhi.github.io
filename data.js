@@ -330,7 +330,7 @@ window.TEMPLE_DATA = {
       dateEn: "4 January 2026",
       dateZh: "2026 年 1 月 4 日",
       location: "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
-      image: "./assets/images/main-hall-gathering.jpg",
+      image: "./assets/images/colouring-contest-2026.jpg",
       summaryEn: "Temple grounds. Check-in 9:00 am; began 10:00 am. Age groups 5–6, 7–9 and 10–12.",
       summaryZh: "上午 9:00 签到，10:00 开始；分为 5–6 岁、7–9 岁及 10–12 岁三个组别。",
       introEn:
