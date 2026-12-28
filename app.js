@@ -221,6 +221,7 @@
           <span>☸ ${escapeHtml(secondaryTitle)}</span>
         </div>
         <p class="detail-intro">${escapeHtml(intro)}</p>
+        ${DATA.recaps[ev.slug] ? `<p>${escapeHtml(DATA.recaps[ev.slug][currentLang])}</p>` : ""}
         <div class="detail-highlights">
           <h3>${escapeHtml(highlightsTitle)}</h3>
           <ul>

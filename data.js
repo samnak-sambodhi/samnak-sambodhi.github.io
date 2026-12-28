@@ -624,3 +624,13 @@ window.TEMPLE_DATA.extra = {
     }
   }
 };
+
+// Recaps of past events, keyed by event slug.
+window.TEMPLE_DATA.recaps = {
+  "childrens-colouring-contest": {
+    "en": "This was the organisers’ first event of this kind. They thanked the temple chairman, the volunteers, and the families who came. Their hope was not about winning or losing, but that the children could use their imagination, build patience and take home a happy memory in a relaxed, joyful setting.",
+    "zh": "这是主办单位第一次举办此类活动。主办方感恩三宝寺主席给予机会，感谢义工团队的帮忙，以及出席的来宾与家长。活动最重要的并不是比赛的输赢，而是希望孩子们能在轻松愉快的环境中发挥想象力、培养耐心，留下美好的回忆。",
+    "ms": "Ini ialah acara pertama seumpamanya yang dianjurkan oleh pihak penganjur. Mereka berterima kasih kepada pengerusi kuil, para sukarelawan dan keluarga yang hadir. Yang penting bukan menang atau kalah, tetapi agar kanak-kanak dapat menggunakan imaginasi, memupuk kesabaran dan membawa pulang kenangan indah dalam suasana yang santai dan gembira.",
+    "my": "ဤသည်မှာ စီစဉ်သူများအတွက် ဤကဲ့သို့သော ပထမဆုံး ပွဲဖြစ်ပါသည်။ ကျောင်းတော်ဥက္ကဋ္ဌ၊ စေတနာ့ဝန်ထမ်းများနှင့် တက်ရောက်လာသော မိသားစုများကို ကျေးဇူးတင်ကြောင်း ပြောကြားခဲ့ပါသည်။ အနိုင်အရှုံးထက် ကလေးများ ပျော်ရွှင်စွာဖြင့် စိတ်ကူးဉာဏ်သုံးနိုင်ရန်၊ စိတ်ရှည်မှု ပျိုးထောင်နိုင်ရန်နှင့် အမှတ်တရကောင်းများ ရရှိရန် ရည်ရွယ်ပါသည်။"
+  }
+};
