@@ -156,7 +156,7 @@
         const { badge: badgeText, title, summary } = eventText(ev);
         return `
         <button type="button" class="event-card" data-event-slug="${ev.slug}">
-          <img class="event-card-thumb${ev.image ? "" : " placeholder"}" src="${ev.image || PLACEHOLDER}" alt="${escapeHtml(title)}" loading="lazy" />
+          <img class="event-card-thumb${ev.image ? "" : " placeholder"}" src="${ev.image || PLACEHOLDER}" alt="${escapeHtml(title)}" loading="lazy"${ev.imagePos ? ` style="object-position:${ev.imagePos}"` : ""} />
           <div class="event-card-body">
             <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
             <h4>${escapeHtml(title)}</h4>
@@ -216,7 +216,7 @@
     const archiveNote = t("archive_note");
 
     detailCard.innerHTML = `
-      <img class="detail-hero-img${ev.image ? "" : " placeholder"}" src="${ev.image || PLACEHOLDER}" alt="${escapeHtml(title)}" />
+      <img class="detail-hero-img${ev.image ? "" : " placeholder"}${ev.imagePos ? " whole" : ""}" src="${ev.image || PLACEHOLDER}" alt="${escapeHtml(title)}" />
       <div class="detail-content">
         <span class="badge ${badgeClass}">${escapeHtml(badge)}</span>
         <h1 tabindex="-1">${escapeHtml(title)}</h1>
@@ -232,6 +232,12 @@
           <ul>
             ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
           </ul>
+        </div>` : ""}
+        ${(DATA.photos[ev.slug] || []).length ? `<div class="event-photos">${DATA.photos[ev.slug].map((p) => `
+          <figure>
+            <a href="${p.src}" target="_blank" rel="noopener"><img src="${p.src}" alt="${escapeHtml(p[currentLang])}" loading="lazy" /></a>
+            <figcaption>${escapeHtml(p[currentLang])}</figcaption>
+          </figure>`).join("")}
         </div>` : ""}
         <p class="detail-archive-note">${escapeHtml(archiveNote)}</p>
       </div>

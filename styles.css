@@ -908,3 +908,10 @@ html.big { font-size: 122%; }
 .donate-card img { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto 1rem; }
 .upcoming-line[hidden], .current-notice-card[hidden] { display: none; }
 img.placeholder { object-fit: cover !important; background: #fbefc4; }
+
+/* Event subphotos; header photos shown whole inside an event */
+.event-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; align-items: start; margin: 1.5rem 0; }
+.event-photos figure { margin: 0; }
+.event-photos img { display: block; width: 100%; max-height: 34rem; object-fit: contain; border-radius: 6px; }
+.event-photos figcaption { margin-top: .5rem; font-size: .9rem; text-align: center; }
+.detail-hero-img.whole { width: 100%; height: auto; max-height: 36rem; object-fit: contain; }

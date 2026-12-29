@@ -1006,3 +1006,62 @@ window.TEMPLE_DATA.i18n.en.archive_note = "Note: This is a past event and is not
 window.TEMPLE_DATA.i18n.zh.archive_note = "注：此活动已结束，现不接受报名。";
 window.TEMPLE_DATA.i18n.ms.archive_note = "Nota: Acara ini telah lepas dan tidak dibuka untuk pendaftaran.";
 window.TEMPLE_DATA.i18n.my.archive_note = "မှတ်ချက်။ ဤပွဲ ပြီးခဲ့ပြီဖြစ်၍ စာရင်းသွင်း၍ မရတော့ပါ။";
+
+// Event photos: header (card picture) and subphotos (inside the event)
+for (const [slug, [name, pos]] of Object.entries({"kathina-2026": ["kathina-header", "50% 75%"], "filial-piety-2025": ["elders-header", "50% 60%"], "meditation-breathing-talk-2026": ["talk-header", "50% 25%"], "vesak-2026": ["vesak-header", "50% 60%"]})) {
+  const ev = window.TEMPLE_DATA.events.find((e) => e.slug === slug);
+  ev.image = `./assets/images/events/${name}.jpg`;
+  ev.imagePos = pos;
+}
+window.TEMPLE_DATA.photos = {
+  "filial-piety-2025": [
+    {
+      "src": "./assets/images/events/elders-1.jpg",
+      "en": "Presenting red gift bags to elderly guests",
+      "zh": "向长者派发红色礼袋",
+      "ms": "Menyampaikan beg hadiah merah kepada warga emas",
+      "my": "သက်ကြီးရွယ်အိုများအား လက်ဆောင်အိတ်နီများ ပေးအပ်စဉ်"
+    }
+  ],
+  "kathina-2026": [
+    {
+      "src": "./assets/images/events/kathina-poster.jpg",
+      "en": "Kathina Day 2026 invitation poster",
+      "zh": "2026 年袈裟节邀请海报",
+      "ms": "Poster jemputan Hari Kathina 2026",
+      "my": "၂၀၂၆ ကထိန်ပွဲ ဖိတ်ကြားစာ"
+    },
+    {
+      "src": "./assets/images/events/kathina-parade.jpg",
+      "en": "Devotees walking in procession along the street with offerings",
+      "zh": "信众携供品沿街游行",
+      "ms": "Penganut berarak di jalan membawa persembahan",
+      "my": "လှူဖွယ်ပစ္စည်းများဖြင့် လမ်းတစ်လျှောက် လှည့်လည်ကြစဉ်"
+    }
+  ],
+  "vesak-2026": [
+    {
+      "src": "./assets/images/events/vesak-poster.jpg",
+      "en": "Vesak Day 2026 poster with the programme",
+      "zh": "2026 年卫塞节海报及节目表",
+      "ms": "Poster Hari Wesak 2026 berserta atur cara",
+      "my": "၂၀၂၆ ဝေဆာခ်နေ့ ပိုစတာနှင့် အစီအစဉ်"
+    },
+    {
+      "src": "./assets/images/events/vesak-birds.jpg",
+      "en": "Monks chanting blessings before releasing birds (放生)",
+      "zh": "法师诵经祈福后放生鸟儿",
+      "ms": "Sami membaca pemberkatan sebelum melepaskan burung",
+      "my": "ငှက်များ ဘေးမဲ့မလွှတ်မီ သံဃာတော်များ ပရိတ်ရွတ်စဉ်"
+    }
+  ],
+  "full-moon-2026": [
+    {
+      "src": "./assets/images/events/full-moon-post.jpg",
+      "en": "The temple’s Facebook announcement for Full Moon Day",
+      "zh": "本寺发布的圆满月 Facebook 公告",
+      "ms": "Pengumuman Facebook kuil untuk Hari Bulan Purnama",
+      "my": "လပြည့်နေ့အတွက် ကျောင်း၏ Facebook ကြေညာချက်"
+    }
+  ]
+};
