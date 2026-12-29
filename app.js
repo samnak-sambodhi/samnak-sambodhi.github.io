@@ -1,6 +1,7 @@
 (function () {
   const DATA = window.TEMPLE_DATA;
   const LANGS = ["en", "zh", "ms", "my"];
+  const PLACEHOLDER = "./assets/images/event-placeholder.svg"; // shown until an event has photos
   const STICKS = [0, 0, 3, 3, 3, 4]; // sticks placed at each guide step
   // Storage can be blocked (private mode), so never depend on it.
   const store = {
@@ -21,7 +22,8 @@
     { id: "gallery", labelKey: "nav_gallery" },
     { id: "notices", labelKey: "nav_notices" },
     { id: "visit", labelKey: "nav_visit" },
-    { id: "guide", labelKey: "nav_guide" }
+    { id: "guide", labelKey: "nav_guide" },
+    { id: "donate", labelKey: "nav_donate" }
   ];
   let currentPageId = "home";
 
@@ -98,6 +100,9 @@
     });
     document.getElementById("copy-status").textContent = "";
     updateStatus();
+    // Hide the upcoming-event notice once its day has passed in Malaysia.
+    const notYetPast = Date.now() < Date.parse("2027-02-01T00:00:00+08:00");
+    document.querySelectorAll("[data-upcoming]").forEach((el) => { el.hidden = !notYetPast; });
     renderGallery();
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -151,7 +156,7 @@
         const { badge: badgeText, title, summary } = eventText(ev);
         return `
         <button type="button" class="event-card" data-event-slug="${ev.slug}">
-          <img class="event-card-thumb" src="${ev.image}" alt="${escapeHtml(title)}" loading="lazy" />
+          <img class="event-card-thumb${ev.image ? "" : " placeholder"}" src="${ev.image || PLACEHOLDER}" alt="${escapeHtml(title)}" loading="lazy" />
           <div class="event-card-body">
             <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
             <h4>${escapeHtml(title)}</h4>
@@ -211,7 +216,7 @@
     const archiveNote = t("archive_note");
 
     detailCard.innerHTML = `
-      <img class="detail-hero-img" src="${ev.image}" alt="${escapeHtml(title)}" />
+      <img class="detail-hero-img${ev.image ? "" : " placeholder"}" src="${ev.image || PLACEHOLDER}" alt="${escapeHtml(title)}" />
       <div class="detail-content">
         <span class="badge ${badgeClass}">${escapeHtml(badge)}</span>
         <h1 tabindex="-1">${escapeHtml(title)}</h1>
@@ -222,12 +227,12 @@
         </div>
         <p class="detail-intro">${escapeHtml(intro)}</p>
         ${DATA.recaps[ev.slug] ? `<p>${escapeHtml(DATA.recaps[ev.slug][currentLang])}</p>` : ""}
-        <div class="detail-highlights">
+        ${highlights.length ? `<div class="detail-highlights">
           <h3>${escapeHtml(highlightsTitle)}</h3>
           <ul>
             ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
           </ul>
-        </div>
+        </div>` : ""}
         <p class="detail-archive-note">${escapeHtml(archiveNote)}</p>
       </div>
     `;

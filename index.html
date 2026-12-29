@@ -40,6 +40,7 @@
         <a href="#notices" data-page-link="notices" data-i18n="nav_notices">Notices &amp; Archive</a>
         <a href="#visit" data-page-link="visit" data-i18n="nav_visit">Visit &amp; Etiquette</a>
         <a href="#guide" data-page-link="guide" data-i18n="nav_guide">Incense Guide</a>
+        <a href="#donate" data-page-link="donate" data-i18n="nav_donate">Donate</a>
       </nav>
 
       <button type="button" id="size-btn" class="size-btn" aria-pressed="false" data-i18n-label="text_size" aria-label="Larger text">A+</button>
@@ -74,6 +75,7 @@
               <span>19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor</span>
             </div>
           </div>
+          <p class="upcoming-line" data-upcoming hidden><a href="#notices"><strong data-i18n="upcoming_badge">Upcoming</strong> <span data-i18n="upcoming_title"></span></a></p>
           <p class="open-line"><span id="open-status"></span></p>
           <div class="hero-actions">
             <a href="#notices" class="btn btn-primary" data-i18n="cta_notices">Past Notices &amp; Events</a>
@@ -150,6 +152,14 @@
         <div class="section-header">
           <p class="eyebrow" data-i18n="notices_eyebrow">TEMPLE NEWS · 寺務公告與活動回顧</p>
           <h2 data-i18n="notices_title">Announcements &amp; Event Archive</h2>
+        </div>
+
+        <div class="current-notice-card" data-upcoming hidden>
+          <div>
+            <span class="badge badge-current" data-i18n="upcoming_badge">Upcoming</span>
+            <h3 data-i18n="upcoming_title"></h3>
+            <p data-i18n="upcoming_desc"></p>
+          </div>
         </div>
 
         <!-- Current Notice Card -->
@@ -265,10 +275,25 @@
       </div>
     </section>
 
+    <section id="donate" class="section page-section" data-page="donate">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="donate_eyebrow">DĀNA · 隨喜布施</p>
+          <h2 data-i18n="donate_title">Support the Temple</h2>
+          <p class="section-desc" data-i18n="donate_desc"></p>
+        </div>
+        <div class="card donate-card">
+          <img src="./assets/images/duitnow-qr.jpg" alt="DuitNow QR: PERSATUAN BUDDIS SAM-QR" loading="lazy" />
+          <p data-i18n="donate_check"></p>
+          <a class="btn btn-primary" href="./assets/images/duitnow-qr.jpg" download="Samnak-Sambodhi-DuitNow-QR.jpg" data-i18n="donate_save">Save QR image</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Page-by-Page Previous / Next Controls -->
     <nav id="page-pager" class="container page-pager" aria-label="Page navigation">
       <button type="button" id="prev-page-btn" class="btn btn-outline"></button>
-      <span id="page-indicator" class="page-indicator">1 / 6</span>
+      <span id="page-indicator" class="page-indicator">1 / 7</span>
       <button type="button" id="next-page-btn" class="btn btn-primary"></button>
     </nav>
   </main>

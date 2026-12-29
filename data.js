@@ -634,3 +634,375 @@ window.TEMPLE_DATA.recaps = {
     "my": "ဤသည်မှာ စီစဉ်သူများအတွက် ဤကဲ့သို့သော ပထမဆုံး ပွဲဖြစ်ပါသည်။ ကျောင်းတော်ဥက္ကဋ္ဌ၊ စေတနာ့ဝန်ထမ်းများနှင့် တက်ရောက်လာသော မိသားစုများကို ကျေးဇူးတင်ကြောင်း ပြောကြားခဲ့ပါသည်။ အနိုင်အရှုံးထက် ကလေးများ ပျော်ရွှင်စွာဖြင့် စိတ်ကူးဉာဏ်သုံးနိုင်ရန်၊ စိတ်ရှည်မှု ပျိုးထောင်နိုင်ရန်နှင့် အမှတ်တရကောင်းများ ရရှိရန် ရည်ရွယ်ပါသည်။"
   }
 };
+
+// 2026 events and donation text
+window.TEMPLE_DATA.events.push(...[
+  {
+    "slug": "kathina-2026",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Kathina Robe Offering 2026",
+    "titleZh": "2026 年供袈裟节",
+    "dateEn": "15 November 2026",
+    "dateZh": "2026 年 11 月 15 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "Kathina Day at the temple, completed successfully. Abbot Dr. Ashin Khemacara led the chanting of blessings.",
+    "summaryZh": "供袈裟节在本寺圆满举行，由住持 Dr. Ashin Khemacara 诵经祈福。",
+    "introEn": "Kathina Day at the temple, completed successfully. Abbot Dr. Ashin Khemacara led the chanting of blessings.",
+    "introZh": "供袈裟节在本寺圆满举行，由住持 Dr. Ashin Khemacara 诵经祈福。",
+    "highlightsEn": [
+      "7:00 am breakfast offering",
+      "8:00 am procession of devotees",
+      "9:00 am Kathina robe offering ceremony",
+      "10:30 am lunch for devotees",
+      "11:15 am lunch offering to the Sangha",
+      "1:00 pm Dhamma talk for Burmese devotees"
+    ],
+    "highlightsZh": [
+      "上午 7:00 供早斋",
+      "上午 8:00 信众游行",
+      "上午 9:00 供养迦絺那衣仪式",
+      "上午 10:30 信众午餐",
+      "上午 11:15 供僧午斋",
+      "下午 1:00 缅甸信众佛法开示"
+    ]
+  },
+  {
+    "slug": "guanyin-lamps-october-2026",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Guanyin Festival Lamp Offering",
+    "titleZh": "观音圣诞点灯祈福",
+    "dateEn": "28 October 2026",
+    "dateZh": "2026 年 10 月 28 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "Lamp offering and blessings for the Guanyin festival (lunar 19th day, 9th month).",
+    "summaryZh": "农历九月十九观音圣诞，点灯祈福。",
+    "introEn": "Lamp offering and blessings for the Guanyin festival (lunar 19th day, 9th month).",
+    "introZh": "农历九月十九观音圣诞，点灯祈福。",
+    "highlightsEn": [
+      "8:30 pm",
+      "Recitation of the Universal Gate Chapter of Guanyin Bodhisattva"
+    ],
+    "highlightsZh": [
+      "晚上 8:30",
+      "恭诵《观音菩萨普门品》"
+    ]
+  },
+  {
+    "slug": "full-moon-2026",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Burmese Full Moon Day",
+    "titleZh": "缅甸圆满月",
+    "dateEn": "26 October 2026",
+    "dateZh": "2026 年 10 月 26 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "A Full Moon Day observance in the Burmese tradition.",
+    "summaryZh": "依缅甸传统庆祝圆满月。",
+    "introEn": "A Full Moon Day observance in the Burmese tradition.",
+    "introZh": "依缅甸传统庆祝圆满月。",
+    "highlightsEn": [
+      "8:00 pm",
+      "Monks chanted blessings",
+      "Devotees circumambulated the Buddha, led by the monks"
+    ],
+    "highlightsZh": [
+      "晚上 8:00",
+      "法师诵经祈福",
+      "法师带领信众绕佛"
+    ]
+  },
+  {
+    "slug": "guanyin-lotus-lamps-2026",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Guanyin Festival Lotus Lamps",
+    "titleZh": "观音圣诞莲花灯供养",
+    "dateEn": "1 August 2026",
+    "dateZh": "2026 年 8 月 1 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "Lotus lamp offering for the Guanyin festival (lunar 19th day, 6th month).",
+    "summaryZh": "农历六月十九观音圣诞，供养莲花灯。",
+    "introEn": "Lotus lamp offering for the Guanyin festival (lunar 19th day, 6th month).",
+    "introZh": "农历六月十九观音圣诞，供养莲花灯。",
+    "highlightsEn": [],
+    "highlightsZh": []
+  },
+  {
+    "slug": "vesak-2026",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Vesak Day 2026",
+    "titleZh": "2026 年卫塞节",
+    "dateEn": "31 May 2026",
+    "dateZh": "2026 年 5 月 31 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "The temple held its Vesak Day celebration on 31 May 2026.",
+    "summaryZh": "本寺于 2026 年 5 月 31 日庆祝卫塞节。",
+    "introEn": "The temple held its Vesak Day celebration on 31 May 2026.",
+    "introZh": "本寺于 2026 年 5 月 31 日庆祝卫塞节。",
+    "highlightsEn": [],
+    "highlightsZh": []
+  },
+  {
+    "slug": "meditation-breathing-talk-2026",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Talk: Meditation and Breathing",
+    "titleZh": "讲座：《禅与呼吸技术》",
+    "dateEn": "7 March 2026",
+    "dateZh": "2026 年 3 月 7 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "A talk at the temple by Dolpo Tulku Rinpoche, a teacher from Nepal. All were welcome.",
+    "summaryZh": "尼泊尔导师 Dolpo Tulku Rinpoche 在本寺主讲，欢迎大众参加。",
+    "introEn": "A talk at the temple by Dolpo Tulku Rinpoche, a teacher from Nepal. All were welcome.",
+    "introZh": "尼泊尔导师 Dolpo Tulku Rinpoche 在本寺主讲，欢迎大众参加。",
+    "highlightsEn": [
+      "Saturday, 8:00 pm",
+      "Meditation and breathing techniques",
+      "Dwelling in the present, harmony of body and mind, focus and inner calm"
+    ],
+    "highlightsZh": [
+      "星期六晚上 8:00",
+      "禅修与呼吸技术",
+      "安住当下、身心调和、提升专注、内心平静"
+    ]
+  },
+  {
+    "slug": "filial-piety-2025",
+    "badgeType": "past",
+    "badgeEn": "Past event",
+    "badgeZh": "往期活动",
+    "titleEn": "Honouring Parents and Elders (孝亲敬老)",
+    "titleZh": "孝亲敬老活动",
+    "dateEn": "25 December 2025",
+    "dateZh": "2025 年 12 月 25 日",
+    "location": "Samnak Sambodhi Temple, 19, Jalan 38, Taman Desa Jaya, Kepong, 52100 Selangor",
+    "image": "",
+    "summaryEn": "An event honouring parents and elders, completed successfully with thanks to patrons, the committee and volunteers.",
+    "summaryZh": "孝亲敬老活动圆满结束，感恩各位护持者、理事与义工。",
+    "introEn": "An event honouring parents and elders, completed successfully with thanks to patrons, the committee and volunteers.",
+    "introZh": "孝亲敬老活动圆满结束，感恩各位护持者、理事与义工。",
+    "highlightsEn": [],
+    "highlightsZh": []
+  }
+]);
+Object.assign(window.TEMPLE_DATA.extra.events, {
+  "kathina-2026": {
+    "ms": {
+      "title": "Persembahan Jubah Kathina 2026",
+      "summary": "Hari Kathina di kuil telah berlangsung dengan jayanya. Ketua sami Dr. Ashin Khemacara mengetuai bacaan pemberkatan.",
+      "intro": "Hari Kathina di kuil telah berlangsung dengan jayanya. Ketua sami Dr. Ashin Khemacara mengetuai bacaan pemberkatan.",
+      "highlights": [
+        "7:00 pagi persembahan sarapan",
+        "8:00 pagi perarakan penganut",
+        "9:00 pagi upacara persembahan jubah Kathina",
+        "10:30 pagi makan tengah hari penganut",
+        "11:15 pagi persembahan makan tengah hari kepada Sangha",
+        "1:00 petang ceramah Dhamma untuk penganut Myanmar"
+      ],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "၂၀၂၆ ခုနှစ် ကထိန်သင်္ကန်း ကပ်လှူပွဲ",
+      "summary": "ကထိန်ပွဲကို ကျောင်းတွင် အောင်မြင်စွာ ကျင်းပပြီးစီးခဲ့ပါသည်။ ဆရာတော် Dr. Ashin Khemacara က ပရိတ်တရား ရွတ်ဖတ်ချီးမြှင့်ခဲ့ပါသည်။",
+      "intro": "ကထိန်ပွဲကို ကျောင်းတွင် အောင်မြင်စွာ ကျင်းပပြီးစီးခဲ့ပါသည်။ ဆရာတော် Dr. Ashin Khemacara က ပရိတ်တရား ရွတ်ဖတ်ချီးမြှင့်ခဲ့ပါသည်။",
+      "highlights": [
+        "နံနက် ၇:၀၀ အရုဏ်ဆွမ်းကပ်",
+        "နံနက် ၈:၀၀ ပဒေသာပင် လှည့်လည်ပွဲ",
+        "နံနက် ၉:၀၀ ကထိန်သင်္ကန်း ကပ်လှူပွဲ",
+        "နံနက် ၁၀:၃၀ ဒကာဒကာမများ နေ့လယ်စာ",
+        "နံနက် ၁၁:၁၅ သံဃာတော်များအား ဆွမ်းကပ်",
+        "နေ့လယ် ၁:၀၀ မြန်မာဒကာဒကာမများအတွက် တရားပွဲ"
+      ],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  },
+  "guanyin-lamps-october-2026": {
+    "ms": {
+      "title": "Persembahan Pelita Perayaan Guanyin",
+      "summary": "Persembahan pelita dan pemberkatan sempena perayaan Guanyin (19 haribulan 9 kalendar lunar).",
+      "intro": "Persembahan pelita dan pemberkatan sempena perayaan Guanyin (19 haribulan 9 kalendar lunar).",
+      "highlights": [
+        "8:30 malam",
+        "Bacaan Bab Pintu Sejagat Bodhisattva Guanyin"
+      ],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "ကွမ်ယင်ပွဲတော် မီးပူဇော်ပွဲ",
+      "summary": "တရုတ်လပြက္ခဒိန် ၉ လပိုင်း ၁၉ ရက် ကွမ်ယင်ပွဲတော်အတွက် မီးပူဇော်ဆုတောင်းပွဲ ဖြစ်ပါသည်။",
+      "intro": "တရုတ်လပြက္ခဒိန် ၉ လပိုင်း ၁၉ ရက် ကွမ်ယင်ပွဲတော်အတွက် မီးပူဇော်ဆုတောင်းပွဲ ဖြစ်ပါသည်။",
+      "highlights": [
+        "ည ၈:၃၀",
+        "ကွမ်ယင်ဗောဓိသတ် ဖူမန်ဖိန်သုတ် ရွတ်ဖတ်ပူဇော်"
+      ],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  },
+  "full-moon-2026": {
+    "ms": {
+      "title": "Hari Bulan Purnama Myanmar",
+      "summary": "Sambutan Hari Bulan Purnama mengikut tradisi Myanmar.",
+      "intro": "Sambutan Hari Bulan Purnama mengikut tradisi Myanmar.",
+      "highlights": [
+        "8:00 malam",
+        "Sami membaca pemberkatan",
+        "Penganut mengelilingi patung Buddha dipimpin oleh sami"
+      ],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "သီတင်းကျွတ် လပြည့်နေ့",
+      "summary": "မြန်မာ့ရိုးရာအတိုင်း လပြည့်နေ့ပွဲ ကျင်းပခဲ့ပါသည်။",
+      "intro": "မြန်မာ့ရိုးရာအတိုင်း လပြည့်နေ့ပွဲ ကျင်းပခဲ့ပါသည်။",
+      "highlights": [
+        "ည ၈:၀၀",
+        "သံဃာတော်များ ပရိတ်ရွတ်ဖတ်",
+        "သံဃာတော်များ ဦးဆောင်၍ ဘုရားကို လက်ယာရစ်လှည့်ပူဇော်"
+      ],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  },
+  "guanyin-lotus-lamps-2026": {
+    "ms": {
+      "title": "Pelita Teratai Perayaan Guanyin",
+      "summary": "Persembahan pelita teratai sempena perayaan Guanyin (19 haribulan 6 kalendar lunar).",
+      "intro": "Persembahan pelita teratai sempena perayaan Guanyin (19 haribulan 6 kalendar lunar).",
+      "highlights": [],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "ကွမ်ယင်ပွဲတော် ကြာပန်းမီး ပူဇော်ပွဲ",
+      "summary": "တရုတ်လပြက္ခဒိန် ၆ လပိုင်း ၁၉ ရက် ကွမ်ယင်ပွဲတော်အတွက် ကြာပန်းမီး ပူဇော်ပွဲ ဖြစ်ပါသည်။",
+      "intro": "တရုတ်လပြက္ခဒိန် ၆ လပိုင်း ၁၉ ရက် ကွမ်ယင်ပွဲတော်အတွက် ကြာပန်းမီး ပူဇော်ပွဲ ဖြစ်ပါသည်။",
+      "highlights": [],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  },
+  "vesak-2026": {
+    "ms": {
+      "title": "Hari Wesak 2026",
+      "summary": "Kuil menyambut Hari Wesak pada 31 Mei 2026.",
+      "intro": "Kuil menyambut Hari Wesak pada 31 Mei 2026.",
+      "highlights": [],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "၂၀၂၆ ခုနှစ် ဝေဆာခ်နေ့",
+      "summary": "၂၀၂၆ ခုနှစ် မေလ ၃၁ ရက်တွင် ကျောင်း၌ ဝေဆာခ်နေ့ပွဲ ကျင်းပခဲ့ပါသည်။",
+      "intro": "၂၀၂၆ ခုနှစ် မေလ ၃၁ ရက်တွင် ကျောင်း၌ ဝေဆာခ်နေ့ပွဲ ကျင်းပခဲ့ပါသည်။",
+      "highlights": [],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  },
+  "meditation-breathing-talk-2026": {
+    "ms": {
+      "title": "Ceramah: Meditasi dan Pernafasan",
+      "summary": "Ceramah di kuil oleh Dolpo Tulku Rinpoche, guru dari Nepal. Semua dialu-alukan.",
+      "intro": "Ceramah di kuil oleh Dolpo Tulku Rinpoche, guru dari Nepal. Semua dialu-alukan.",
+      "highlights": [
+        "Sabtu, 8:00 malam",
+        "Teknik meditasi dan pernafasan",
+        "Hadir pada saat ini, keharmonian badan dan minda, tumpuan dan ketenangan"
+      ],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "တရားဆွေးနွေးပွဲ - ဘာဝနာနှင့် ဝင်သက်ထွက်သက်",
+      "summary": "နီပေါနိုင်ငံမှ Dolpo Tulku Rinpoche က ကျောင်းတွင် ဟောပြောခဲ့ပြီး လူတိုင်း တက်ရောက်နိုင်ပါသည်။",
+      "intro": "နီပေါနိုင်ငံမှ Dolpo Tulku Rinpoche က ကျောင်းတွင် ဟောပြောခဲ့ပြီး လူတိုင်း တက်ရောက်နိုင်ပါသည်။",
+      "highlights": [
+        "စနေနေ့ ည ၈:၀၀",
+        "ဘာဝနာနှင့် အသက်ရှူနည်းစနစ်",
+        "ပစ္စုပ္ပန်တည့်တည့်နေခြင်း၊ ကိုယ်စိတ်ညီညွတ်ခြင်း၊ အာရုံစူးစိုက်ခြင်းနှင့် စိတ်ငြိမ်းချမ်းခြင်း"
+      ],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  },
+  "filial-piety-2025": {
+    "ms": {
+      "title": "Majlis Menghormati Ibu Bapa dan Warga Emas",
+      "summary": "Majlis telah berlangsung dengan jayanya. Terima kasih kepada penaja, jawatankuasa dan sukarelawan.",
+      "intro": "Majlis telah berlangsung dengan jayanya. Terima kasih kepada penaja, jawatankuasa dan sukarelawan.",
+      "highlights": [],
+      "badge": "Acara lepas"
+    },
+    "my": {
+      "title": "မိဘနှင့် သက်ကြီးရွယ်အိုများအား ပူဇော်ကန်တော့ပွဲ",
+      "summary": "ပွဲကို အောင်မြင်စွာ ကျင်းပပြီးစီးခဲ့ပါသည်။ အလှူရှင်များ၊ ကော်မတီနှင့် လုပ်အားပေးများအား ကျေးဇူးတင်ပါသည်။",
+      "intro": "ပွဲကို အောင်မြင်စွာ ကျင်းပပြီးစီးခဲ့ပါသည်။ အလှူရှင်များ၊ ကော်မတီနှင့် လုပ်အားပေးများအား ကျေးဇူးတင်ပါသည်။",
+      "highlights": [],
+      "badge": "ပြီးခဲ့သော ပွဲ"
+    }
+  }
+});
+for (const [lang, words] of Object.entries({
+  "en": {
+    "nav_donate": "Donate",
+    "donate_eyebrow": "DĀNA · 隨喜布施",
+    "donate_title": "Support the Temple",
+    "donate_desc": "Scan this DuitNow QR with your Malaysian banking app or e-wallet. Any amount is welcome.",
+    "donate_check": "Before paying, check that the recipient shown is PERSATUAN BUDDIS SAM-QR.",
+    "donate_save": "Save QR image",
+    "upcoming_badge": "Upcoming",
+    "upcoming_title": "Honouring Parents and Elders (孝亲敬老) · 31 January 2027",
+    "upcoming_desc": "Our next 孝亲敬老 event is on 31 January 2027. Please follow our Facebook page for details.",
+    "archive_footnote": "These are past events and are not open for registration."
+  },
+  "zh": {
+    "nav_donate": "随喜布施",
+    "donate_eyebrow": "DĀNA · 隨喜布施",
+    "donate_title": "护持本寺",
+    "donate_desc": "请用马来西亚银行应用程序或电子钱包扫描此 DuitNow 二维码，金额随喜。",
+    "donate_check": "付款前，请确认收款人显示为 PERSATUAN BUDDIS SAM-QR。",
+    "donate_save": "保存二维码图片",
+    "upcoming_badge": "即将举行",
+    "upcoming_title": "孝亲敬老活动 · 2027 年 1 月 31 日",
+    "upcoming_desc": "下一次孝亲敬老活动将于 2027 年 1 月 31 日举行，详情请关注本寺 Facebook 专页。",
+    "archive_footnote": "以上为往期活动，现已不接受报名。"
+  },
+  "ms": {
+    "nav_donate": "Derma",
+    "donate_eyebrow": "DĀNA · 隨喜布施",
+    "donate_title": "Sokong Kuil",
+    "donate_desc": "Imbas kod DuitNow QR ini dengan aplikasi bank atau e-dompet Malaysia anda. Sebarang jumlah dialu-alukan.",
+    "donate_check": "Sebelum membayar, pastikan nama penerima ialah PERSATUAN BUDDIS SAM-QR.",
+    "donate_save": "Simpan imej QR",
+    "upcoming_badge": "Akan datang",
+    "upcoming_title": "Majlis Menghormati Ibu Bapa dan Warga Emas · 31 Januari 2027",
+    "upcoming_desc": "Majlis seterusnya pada 31 Januari 2027. Ikuti halaman Facebook kami untuk butiran.",
+    "archive_footnote": "Ini acara yang telah lepas dan tidak dibuka untuk pendaftaran."
+  },
+  "my": {
+    "nav_donate": "အလှူ",
+    "donate_eyebrow": "DĀNA · 隨喜布施",
+    "donate_title": "ကျောင်းကို လှူဒါန်းရန်",
+    "donate_desc": "မလေးရှား ဘဏ်အက်ပ် သို့မဟုတ် e-wallet ဖြင့် ဤ DuitNow QR ကို စကင်ဖတ်ပါ။ သဒ္ဓါသမျှ လှူဒါန်းနိုင်ပါသည်။",
+    "donate_check": "ငွေမပေးချေမီ လက်ခံသူအမည် PERSATUAN BUDDIS SAM-QR ဟုတ်မဟုတ် စစ်ဆေးပါ။",
+    "donate_save": "QR ပုံ သိမ်းရန်",
+    "upcoming_badge": "လာမည့်ပွဲ",
+    "upcoming_title": "မိဘနှင့် သက်ကြီးရွယ်အိုများအား ပူဇော်ကန်တော့ပွဲ · ၂၀၂၇ ဇန်နဝါရီ ၃၁",
+    "upcoming_desc": "နောက်ထပ်ပွဲကို ၂၀၂၇ ခုနှစ် ဇန်နဝါရီ ၃၁ ရက်တွင် ကျင်းပပါမည်။ အသေးစိတ်ကို ကျွန်ုပ်တို့၏ Facebook စာမျက်နှာတွင် ကြည့်ပါ။",
+    "archive_footnote": "ဤပွဲများသည် ပြီးခဲ့ပြီဖြစ်၍ စာရင်းသွင်း၍ မရတော့ပါ။"
+  }
+})) Object.assign(window.TEMPLE_DATA.i18n[lang], words);
+// Newest first
+window.TEMPLE_DATA.events.sort((a, b) => new Date(b.dateEn) - new Date(a.dateEn));
+window.TEMPLE_DATA.i18n.en.archive_note = "Note: This is a past event and is not open for registration.";
+window.TEMPLE_DATA.i18n.zh.archive_note = "注：此活动已结束，现不接受报名。";
+window.TEMPLE_DATA.i18n.ms.archive_note = "Nota: Acara ini telah lepas dan tidak dibuka untuk pendaftaran.";
+window.TEMPLE_DATA.i18n.my.archive_note = "မှတ်ချက်။ ဤပွဲ ပြီးခဲ့ပြီဖြစ်၍ စာရင်းသွင်း၍ မရတော့ပါ။";

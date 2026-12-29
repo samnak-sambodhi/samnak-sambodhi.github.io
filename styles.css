@@ -902,3 +902,9 @@ html.big { font-size: 122%; }
 /* group photos: show everyone, without cropping the edges */
 .detail-hero-img[src$="colouring-contest-2026.jpg"] { max-height: none; height: auto; }
 .event-card-thumb[src$="colouring-contest-2026.jpg"] { object-fit: contain; background: var(--bg-alt); }
+
+/* Donation page, upcoming notice, events without photos */
+.donate-card { max-width: 26rem; margin: 0 auto; text-align: center; }
+.donate-card img { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto 1rem; }
+.upcoming-line[hidden], .current-notice-card[hidden] { display: none; }
+img.placeholder { object-fit: cover !important; background: #fbefc4; }
