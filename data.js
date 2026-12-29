@@ -1065,3 +1065,4 @@ window.TEMPLE_DATA.photos = {
     }
   ]
 };
+Object.assign(window.TEMPLE_DATA.events.find((e) => e.slug === "full-moon-2026"), { image: "./assets/images/events/full-moon-header.jpg", imagePos: "50% 30%" });
