@@ -915,3 +915,7 @@ img.placeholder { object-fit: cover !important; background: #fbefc4; }
 .event-photos img { display: block; width: 100%; max-height: 34rem; object-fit: contain; border-radius: 6px; }
 .event-photos figcaption { margin-top: .5rem; font-size: .9rem; text-align: center; }
 .detail-hero-img.whole { width: 100%; height: auto; max-height: 36rem; object-fit: contain; }
+
+.buddhism-intro { margin-top: 2.5rem; }
+.buddhism-intro h4 { margin: 1.25rem 0 .5rem; }
+.buddhism-intro ul { margin: 0 0 1rem; padding-left: 1.25rem; }

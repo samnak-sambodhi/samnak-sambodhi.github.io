@@ -1066,3 +1066,55 @@ window.TEMPLE_DATA.photos = {
   ]
 };
 Object.assign(window.TEMPLE_DATA.events.find((e) => e.slug === "full-moon-2026"), { image: "./assets/images/events/full-moon-header.jpg", imagePos: "50% 30%" });
+
+// Introduction to Buddhism (bottom of the About page)
+for (const [lang, words] of Object.entries({
+  "en": {
+    "intro_title": "Introduction to Buddhism",
+    "intro_p1": "Curious about Buddhism, visiting a temple for the first time, or looking for a quiet place to reflect? You are welcome here. You do not need to be a Buddhist or know anything beforehand. Come as you are, with a sincere heart.",
+    "intro_p2": "Buddhism is a path of understanding, mindfulness and compassion, taught by the Buddha more than 2,500 years ago. It helps us grow in wisdom, kindness and inner peace in daily life.",
+    "intro_p3": "There are no requirements, no forced beliefs and no obligations. Explore at your own pace.",
+    "intro_explore": "Things you can explore",
+    "intro_t1": "Basic Dhamma, the Buddha’s teachings",
+    "intro_t2": "Ways to meditate",
+    "intro_t3": "What the chants mean",
+    "intro_t4": "Everyday lessons in kindness, patience and mindfulness",
+    "intro_visit": "How to show respect when you visit →"
+  },
+  "zh": {
+    "intro_title": "认识佛教",
+    "intro_p1": "对佛教感到好奇、第一次到寺院，或只是想找个清静的地方沉淀心灵？这里欢迎您。您不必是佛教徒，也不需要任何基础，带着一颗真诚的心来就好。",
+    "intro_p2": "佛教是佛陀在两千五百多年前教导的道路，重视智慧的理解、正念与慈悲，帮助我们在日常生活中培养智慧、善心与内心的平静。",
+    "intro_p3": "这里没有门槛，不强迫信仰，也没有任何义务。您可以按自己的步伐慢慢认识。",
+    "intro_explore": "您可以进一步了解",
+    "intro_t1": "基础佛法（佛陀的教导）",
+    "intro_t2": "禅修方法",
+    "intro_t3": "经文唱诵的含义",
+    "intro_t4": "关于慈心、耐心与正念的生活智慧",
+    "intro_visit": "参访时如何表达恭敬 →"
+  },
+  "ms": {
+    "intro_title": "Pengenalan kepada Agama Buddha",
+    "intro_p1": "Ingin tahu tentang agama Buddha, melawat kuil buat kali pertama, atau mencari tempat yang tenang untuk merenung? Anda dialu-alukan di sini. Anda tidak perlu beragama Buddha atau mempunyai pengetahuan awal. Datanglah seadanya, dengan hati yang ikhlas.",
+    "intro_p2": "Agama Buddha ialah jalan kefahaman, kesedaran dan belas kasihan yang diajar oleh Buddha lebih 2,500 tahun dahulu. Ia membantu kita memupuk kebijaksanaan, kebaikan dan ketenangan dalam kehidupan seharian.",
+    "intro_p3": "Tiada syarat, tiada paksaan kepercayaan dan tiada kewajipan. Terokailah mengikut rentak anda sendiri.",
+    "intro_explore": "Perkara yang boleh anda terokai",
+    "intro_t1": "Asas Dhamma, ajaran Buddha",
+    "intro_t2": "Cara bermeditasi",
+    "intro_t3": "Maksud bacaan sutra",
+    "intro_t4": "Pelajaran harian tentang kebaikan, kesabaran dan kesedaran",
+    "intro_visit": "Cara menunjukkan hormat semasa melawat →"
+  },
+  "my": {
+    "intro_title": "ဗုဒ္ဓဘာသာ မိတ်ဆက်",
+    "intro_p1": "ဗုဒ္ဓဘာသာကို စိတ်ဝင်စားသူ၊ ကျောင်းသို့ ပထမဆုံးအကြိမ် လာသူ သို့မဟုတ် အေးချမ်းစွာ ဆင်ခြင်ရန် နေရာရှာသူ မည်သူမဆို ကြိုဆိုပါသည်။ ဗုဒ္ဓဘာသာဝင် ဖြစ်ရန် သို့မဟုတ် ကြိုတင်သိထားရန် မလိုပါ။ ရိုးသားသော စိတ်ဖြင့် လာရောက်ရုံပါပဲ။",
+    "intro_p2": "ဗုဒ္ဓဘာသာသည် လွန်ခဲ့သော နှစ်ပေါင်း ၂,၅၀၀ ကျော်က မြတ်စွာဘုရား ဟောကြားခဲ့သော နားလည်မှု၊ သတိနှင့် ကရုဏာ လမ်းစဉ်ဖြစ်ပါသည်။ နေ့စဉ်ဘဝတွင် ပညာ၊ မေတ္တာနှင့် စိတ်ငြိမ်းချမ်းမှုကို ပွားများစေပါသည်။",
+    "intro_p3": "မည်သည့် သတ်မှတ်ချက်၊ အတင်းယုံကြည်ခိုင်းမှု သို့မဟုတ် တာဝန်ဝတ္တရားမျှ မရှိပါ။ မိမိအရှိန်အတိုင်း လေ့လာနိုင်ပါသည်။",
+    "intro_explore": "လေ့လာနိုင်သော အကြောင်းအရာများ",
+    "intro_t1": "အခြေခံ ဓမ္မ (မြတ်စွာဘုရား၏ အဆုံးအမ)",
+    "intro_t2": "တရားအားထုတ်နည်းများ",
+    "intro_t3": "ပရိတ်နှင့် ဂါထာများ၏ အဓိပ္ပာယ်",
+    "intro_t4": "မေတ္တာ၊ သည်းခံခြင်းနှင့် သတိဆိုင်ရာ ဘဝသင်ခန်းစာများ",
+    "intro_visit": "လာရောက်စဉ် ရိုသေမှုပြနည်း →"
+  }
+})) Object.assign(window.TEMPLE_DATA.i18n[lang], words);
