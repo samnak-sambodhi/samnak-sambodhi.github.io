@@ -122,25 +122,56 @@
     etiquetteList.innerHTML = items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
   }
 
+  const filtersEl = document.getElementById("gallery-filters");
+  let album = "temple";
+
+  // Previous / next stay inside the open album.
+  function albumPhotos() {
+    return DATA.gallery.map((_, i) => i).filter((i) => album === "all" || DATA.gallery[i].group === album);
+  }
+
   function showPhoto(idx) {
-    photoIdx = (idx + DATA.gallery.length) % DATA.gallery.length;
+    photoIdx = idx;
     lightboxImg.src = DATA.gallery[photoIdx].src;
     lightboxImg.alt = caption(photoIdx);
     lightboxCaption.textContent = caption(photoIdx);
   }
 
+  function stepPhoto(step) {
+    const list = albumPhotos();
+    showPhoto(list[(list.indexOf(photoIdx) + step + list.length) % list.length]);
+  }
+
   function renderGallery() {
+    const keys = [...Object.keys(DATA.galleryGroups), "all"];
+    filtersEl.innerHTML = keys
+      .map((k) => {
+        const name = k === "all" ? t("all_photos") : DATA.galleryGroups[k][currentLang];
+        const count = DATA.gallery.filter((p) => k === "all" || p.group === k).length;
+        return `<button type="button" class="filter-chip" data-album="${k}" aria-pressed="${k === album}">${escapeHtml(name)} (${num(count)})</button>`;
+      })
+      .join("");
+    filtersEl.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        album = chip.dataset.album;
+        renderGallery();
+        filtersEl.querySelector(`[data-album="${album}"]`).focus();
+      });
+    });
+
     galleryGrid.innerHTML = DATA.gallery
-      .map(
-        (item, idx) => `
+      .map((item, idx) => {
+        if (album !== "all" && item.group !== album) return "";
+        const text = escapeHtml(caption(idx));
+        return `
       <button type="button" class="gallery-item" data-gallery-idx="${idx}">
-        <img src="${item.src}" alt="" loading="lazy" />
-        <div class="gallery-item-caption">${escapeHtml(caption(idx))}</div>
-      </button>`
-      )
+        <img src="${item.thumb || item.src}" alt="" loading="lazy" />
+        <div class="gallery-item-caption">${text}</div>
+      </button>`;
+      })
       .join("");
 
-    galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => {
+    galleryGrid.querySelectorAll("button.gallery-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         showPhoto(Number(btn.dataset.galleryIdx));
         lightbox.hidden = false;
@@ -388,12 +419,12 @@
   window.addEventListener("hashchange", handleHashChange);
 
   document.getElementById("sticks").innerHTML = "<i></i>".repeat(13);
-  document.getElementById("lb-prev").addEventListener("click", () => showPhoto(photoIdx - 1));
-  document.getElementById("lb-next").addEventListener("click", () => showPhoto(photoIdx + 1));
+  document.getElementById("lb-prev").addEventListener("click", () => stepPhoto(-1));
+  document.getElementById("lb-next").addEventListener("click", () => stepPhoto(1));
   document.addEventListener("keydown", (e) => {
     if (lightbox.hidden) return;
-    if (e.key === "ArrowLeft") showPhoto(photoIdx - 1);
-    if (e.key === "ArrowRight") showPhoto(photoIdx + 1);
+    if (e.key === "ArrowLeft") stepPhoto(-1);
+    if (e.key === "ArrowRight") stepPhoto(1);
   });
 
   const sizeBtn = document.getElementById("size-btn");
